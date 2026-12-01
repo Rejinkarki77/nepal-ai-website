@@ -49,3 +49,8 @@ h3 { font-weight: 500 !important; letter-spacing: 0 !important; }
 
 /* ---------- signature: the time on the hero chat, to show it answers after closing ---------- */
 .bubble__time { display: block; margin-top: 4px; font-size: 11px; line-height: 1; text-align: right; opacity: 0.7; font-variant-numeric: tabular-nums; }
+
+/* portfolio samples: each conversation sits in its own clear box */
+.portfolio-grid .demo { padding: var(--space-lg) !important; border-radius: 16px !important; background: var(--color-paper-2) !important;
+  border: 1px solid color-mix(in oklab, var(--color-light) 14%, transparent) !important; }
+.portfolio-grid .demo .chat__log { padding: 0 !important; }
