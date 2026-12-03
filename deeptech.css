@@ -241,9 +241,6 @@
 
 /* ================= v4 ================= */
 /* same flowing side lines on every section, left and right, so the margins are never empty */
-main > section:not(.hero), footer { background-image: url(/images/lines-l.svg), url(/images/lines-r.svg); background-repeat: no-repeat, no-repeat; background-size: auto min(960px, 100%), auto min(960px, 100%); background-position: left -90px top 0, right -90px bottom 0; }
-main > section:nth-of-type(even):not(.hero) { background-position: left -90px bottom 0, right -90px top 0; }
-@media (max-width: 900px) { main > section:not(.hero), footer { background-size: auto 55%, auto 55%; background-position: left -190px top 0, right -190px bottom 0; } }
 
 /* contact: form sits further right, margins narrower */
 #contact .container { padding-inline: var(--space-xl); }
