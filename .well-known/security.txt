@@ -1,3 +1,4 @@
-Contact: mailto:nexaflownp@gmail.com
+Contact: https://nexaflownp.com/#contact
 Expires: 2027-11-05T00:00:00.000Z
 Preferred-Languages: en
+Canonical: https://nexaflownp.com/.well-known/security.txt

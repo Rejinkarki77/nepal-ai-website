@@ -12,7 +12,7 @@ const CONFIG = {
 
   phoneDisplay: "+977-98XXXXXXXX",
 
-  email: "nexaflownp@gmail.com",
+  email: ["nexaflownp", "gmail.com"].join("@"), // joined at run time so simple scrapers do not pick it up
 
   city: "Kathmandu, Nepal",
 
@@ -29,6 +29,8 @@ const CONFIG = {
 };
 
 /* ====================== */
+
+const PAGE_T0 = Date.now();
 
 const $ = id => document.getElementById(id);
 
@@ -123,6 +125,8 @@ form.addEventListener("submit", async e => {
   if (useWa) window.open(wa(text), "_blank", "noopener,noreferrer"); // before any await, so browsers do not block it
 
   if (val("w")) { say("ok", "Thank you!"); return; } // spam trap: bots fill the hidden field; they see success and nothing is saved
+
+  if (Date.now() - PAGE_T0 < 2500) { say("ok", "Thank you!"); return; } // another bot trap: people need more than 2.5 seconds to fill the form
 
   const q = new URLSearchParams(location.search);
 
