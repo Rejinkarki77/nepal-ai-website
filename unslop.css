@@ -57,7 +57,7 @@ h3 { font-weight: 500 !important; letter-spacing: 0 !important; }
 
 
 /* ---------- hero chat as a phone screen ---------- */
-:root { --phone-bezel: oklch(30% 0.03 262); }
+:root { --phone-bezel: oklch(26% 0.010 85); }
 .hero__phone { display: grid; justify-items: center; gap: var(--space-sm); }
 .hero__phone .note { margin: 0; text-align: center; max-width: 34ch; }
 .phone { position: relative; display: flex; flex-direction: column; width: min(340px, 100%); height: 640px; padding: 0 !important; overflow: hidden;
@@ -93,6 +93,71 @@ h3 { font-weight: 500 !important; letter-spacing: 0 !important; }
 /* cards on every page: flat panel, hairline border */
 .rules--cards > li, .rules--tiles > li { background: var(--color-paper-2) !important; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-light) 8%, transparent) !important; }
 
-/* logo on the light theme: darken the silver lettering so it stays readable */
-:root[data-theme="light"] .logo-full, :root[data-theme="light"] .logo-mark { filter: brightness(0.45) saturate(1.5); }
-@media (prefers-color-scheme: light) { :root:not([data-theme]) .logo-full, :root:not([data-theme]) .logo-mark { filter: brightness(0.45) saturate(1.5); } }
+
+
+/* ================= trust redesign: warm paper, ink, deep green, WhatsApp-real chats ================= */
+:root:lang(en) { --font-display: "Fraunces", Georgia, "Times New Roman", serif; }
+h1, h2, h3 { text-wrap: balance; }
+h1 { font-weight: 500 !important; letter-spacing: -0.015em !important; line-height: 1.08 !important; }
+h2 { font-weight: 500 !important; letter-spacing: -0.01em !important; }
+h3 { font-weight: 600 !important; }
+.hl { color: var(--color-ink) !important; box-shadow: inset 0 -0.34em 0 oklch(86% 0.11 85); }
+:root[data-theme="dark"] .hl { color: var(--color-ink) !important; box-shadow: inset 0 -0.34em 0 oklch(45% 0.08 82); }
+
+/* page background and cards: paper and white, soft shadow, no glow */
+body { background: var(--color-paper); }
+.section--band, .section--band#faq { background: var(--color-paper-3) !important; }
+.services .rules--cards > li, .plan, .notlisted, .rules--cards > li, .rules--tiles > li { box-shadow: var(--shadow-card) !important; border: 1px solid var(--color-rule); }
+.plan--feat { border-color: var(--color-accent); }
+.btn { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn:hover { background: var(--color-accent-deep); }
+.btn--quiet, .plan .btn:not(.btn--feat) { background: var(--color-paper-3); color: var(--color-ink); }
+.link, .ulink { color: var(--color-accent-deep) !important; }
+:root[data-theme="dark"] .link, :root[data-theme="dark"] .ulink { color: var(--color-accent-hi) !important; }
+.trades [role="tab"][aria-selected="true"] { background: var(--color-accent); color: var(--color-accent-ink); }
+
+/* header: plain paper with a hairline */
+.nav { background: color-mix(in oklab, var(--color-paper) 92%, transparent); border-bottom: 1px solid var(--color-rule); }
+
+/* logo on warm paper: darken the silver lettering, keep the orange mark */
+.logo-full, .logo-mark { filter: invert(1) hue-rotate(180deg) saturate(1.4); }
+:root[data-theme="dark"] .logo-full, :root[data-theme="dark"] .logo-mark { filter: none; }
+
+/* WhatsApp-real phone: green header, beige wallpaper, light-green sent bubbles, white received bubbles */
+.phone { background: oklch(94% 0.025 85) !important; }
+.phone__status { color: oklch(98% 0.01 85) !important; background: oklch(36% 0.075 165); }
+.phone__head { background: oklch(36% 0.075 165) !important; color: oklch(98% 0.01 85); }
+.phone__head svg, .phone__who small { color: oklch(90% 0.03 165) !important; }
+.phone__who strong { color: oklch(99% 0.004 85); }
+.phone__av { background: oklch(86% 0.06 85) !important; color: oklch(30% 0.05 85) !important; }
+.phone .chat__log { background: oklch(94% 0.025 85); }
+.phone .bubble { box-shadow: 0 1px 1px oklch(30% 0.03 85 / 0.12); border-radius: 10px; }
+.phone .bubble--in { background: oklch(92.5% 0.075 140) !important; color: oklch(22% 0.03 160) !important; }
+.phone .bubble--bot { background: oklch(100% 0 0) !important; color: oklch(22% 0.03 160) !important; border-left: 0 !important; }
+.phone .bubble--bot small { color: oklch(48% 0.02 160) !important; }
+.phone .bubble--done { box-shadow: inset 3px 0 0 oklch(52% 0.13 150), 0 1px 1px oklch(30% 0.03 85 / 0.12) !important; }
+.phone .bubble__time { color: oklch(45% 0.02 160); opacity: 1; }
+.phone__input { background: oklch(100% 0 0) !important; color: oklch(55% 0.015 160) !important; box-shadow: 0 1px 1px oklch(30% 0.03 85 / 0.12); }
+.phone__input svg { color: oklch(46% 0.095 165) !important; }
+.phone::after { background: oklch(24% 0.02 160 / 0.4) !important; }
+.hero__phone .note, .demo-wrap .note { color: var(--color-muted); }
+
+/* hero */
+.hero { background: var(--color-paper); }
+.hero__proof { display: none; }
+
+/* trust strip under the hero */
+.trust { border-block: 1px solid var(--color-rule); background: var(--color-paper-2); }
+.trust__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm) var(--space-xl); padding-block: var(--space-md); font-size: var(--text-sm); color: var(--color-ink-2); }
+.trust__row p { margin: 0; }
+.trust__row strong { color: var(--color-ink); font-weight: 600; }
+@media (max-width: 700px) { .trust__row { flex-direction: column; align-items: flex-start; } }
+
+/* footer on paper */
+.ft { background: var(--color-paper-3); border-top: 1px solid var(--color-rule); }
+.ft__soc { background: var(--color-paper-2); }
+
+/* form fields on white */
+input, textarea, select, .dd__btn { background: var(--color-paper-2); }
+.plan--feat .btn { background: var(--color-accent) !important; color: var(--color-accent-ink) !important; }
+.plan--feat .btn:hover { background: var(--color-accent-deep) !important; }
