@@ -161,3 +161,13 @@ body { background: var(--color-paper); }
 input, textarea, select, .dd__btn { background: var(--color-paper-2); }
 .plan--feat .btn { background: var(--color-accent) !important; color: var(--color-accent-ink) !important; }
 .plan--feat .btn:hover { background: var(--color-accent-deep) !important; }
+
+/* websites we have built */
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); margin: var(--space-xl) 0 0; padding: 0; list-style: none; }
+.project { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-xs); padding: var(--space-md); border: 1px solid var(--color-rule); border-radius: 16px; background: var(--color-paper-2); box-shadow: var(--shadow-card); }
+.project__shot { display: block; width: 100%; margin-bottom: var(--space-xs); overflow: hidden; border: 1px solid var(--color-rule); border-radius: 10px; }
+.project__shot img { display: block; width: 100%; height: auto; }
+.project h3 { margin: 0; }
+.project p { margin: 0; color: var(--color-muted); }
+.project .project__tag { font-size: var(--text-xs); color: var(--color-ink-2); }
+@media (max-width: 800px) { .projects { grid-template-columns: minmax(0, 1fr); } }
