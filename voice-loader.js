@@ -5,6 +5,8 @@
   function load() {
     if (loaded) return;
     loaded = true;
+    // phones: a small round button instead of the wide box, so it never covers the page
+    var w = document.querySelector('elevenlabs-convai'); if (w && innerWidth < 700) w.setAttribute('variant', 'tiny');
     var s = document.createElement('script');
     s.src = '/vendor/elevenlabs-convai-widget-0.26.0.js';
     s.async = true;
