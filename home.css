@@ -155,3 +155,7 @@ h1, h3, .phone__av, .trust__row strong { font-weight: 500 !important; }
 .hero2__visual { min-height: 0; }
 .hero3d { display: block; width: 100%; height: auto; aspect-ratio: 900 / 630; background: transparent; }
 @media (max-width: 960px) { .hero3d { max-width: 620px; margin-inline: auto; } }
+
+/* dark theme: the outlined nav button keeps light text (the generic dark .btn rule made it invisible) */
+:root[data-theme="dark"] .btn--line, :root[data-theme="dark"] .nav__cta { color: var(--color-ink) !important; background: transparent !important; }
+:root[data-theme="dark"] .btn--line:hover, :root[data-theme="dark"] .nav__cta:hover { background: var(--color-ink) !important; color: var(--color-paper) !important; }
