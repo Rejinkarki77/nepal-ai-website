@@ -44,16 +44,13 @@ export default function Hero() {
 
   return (
     <>
-      <div className="blends" aria-hidden="true">
-        <i className="blend blend--clay" /><i className="blend blend--sun" /><i className="blend blend--moss" />
-      </div>
       <div className="container hero2__grid">
         <div className="hero2__copy">
           <h1 className={on ? "is-in" : ""}>
             {WORDS.map((w, i) => <span key={w}><span className="w" style={{ "--i": i }}>{w}</span>{" "}</span>)}
             <em className="w" style={{ "--i": WORDS.length }}>again.</em>
           </h1>
-          <p className="hero2__lead">Beautiful websites. Intelligent WhatsApp replies. Built in Kathmandu for Nepali bakeries, cafes, restaurants, hotels and shops.</p>
+          <p className="hero2__lead">We build websites and WhatsApp replies for Nepali bakeries, cafes, restaurants, hotels and shops. Customers get an answer in seconds, in Nepali or English.</p>
           <div className="hero2__actions">
             <a className="btn" href="#work">Explore our work <span aria-hidden="true">&rarr;</span></a>
             <a className="link link--plain" href="#contact">Book a free demo</a>

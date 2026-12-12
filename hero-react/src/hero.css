@@ -13,7 +13,7 @@
 .hero2__copy h1.is-in .w { opacity: 1; transform: none; transition: opacity .6s cubic-bezier(.22,1,.36,1), transform .6s cubic-bezier(.22,1,.36,1); transition-delay: calc(var(--i) * 90ms); }
 
 .stage { position: relative; perspective: 1100px; }
-.stage__card { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s cubic-bezier(.22,1,.36,1); transform-style: preserve-3d; filter: drop-shadow(0 30px 40px oklch(35% 0.10 258 / .30)); }
+.stage__card { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s cubic-bezier(.22,1,.36,1); transform-style: preserve-3d; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.35)); }
 .chip { position: absolute; padding: 8px 14px; border-radius: 999px; background: var(--color-paper-2); color: var(--color-ink); font: 500 13px/1 var(--font-body, inherit); box-shadow: 0 10px 24px -12px oklch(30% 0.08 258 / .5), inset 0 0 0 1px var(--color-rule); transform: translate3d(var(--px, 0px), var(--py, 0px), 0); transition: transform .25s cubic-bezier(.22,1,.36,1); }
 .chip--a { left: 2%; top: 6%; }
 .chip--b { right: 4%; bottom: 8%; }

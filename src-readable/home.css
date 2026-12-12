@@ -358,3 +358,14 @@ h1 em, h2 em, h3 em { font-style: normal !important; font-weight: inherit; }
 .ticker__track[hidden] { display: none; }
 .pop .m time { font-size: 11px; color: #5b5f66; }
 .pop .m small { color: #5b5f66; }
+
+
+/* ---- unslop pass: no blobs, no coloured glows, no looping decoration, no card entrances, one weight for controls ---- */
+.blends, .blend { display: none !important; }
+.rules--cards > li, .rules--tiles > li, .plan, .plans > .plan, .plan--feat, .notlisted, .contact dl > div { box-shadow: none !important; }
+.plan--feat { border-color: var(--color-accent) !important; }
+.pop { box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.55); }
+.work__pic img { animation: none !important; transform: none !important; }
+.flow::after { display: none; }
+.reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+.btn, .link, .popbtn, [role="tab"], .nav__links a, summary { font-weight: 500; }
