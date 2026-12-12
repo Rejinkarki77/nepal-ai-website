@@ -171,3 +171,9 @@ input, textarea, select, .dd__btn { background: var(--color-paper-2); }
 .project p { margin: 0; color: var(--color-muted); }
 .project .project__tag { font-size: var(--text-xs); color: var(--color-ink-2); }
 @media (max-width: 800px) { .projects { grid-template-columns: minmax(0, 1fr); } }
+
+/* No sideways panning on phones: the page can never be dragged out of view, and the form can never be wider than the screen. */
+html, body { max-width: 100%; overflow-x: hidden; overscroll-behavior-x: none; touch-action: pan-y pinch-zoom; }
+@supports (overflow: clip) { html, body { overflow-x: clip; } }
+.split > *, .container > * { min-width: 0; }
+#lead, #lead > div, #lead input, #lead textarea, .dd, .dd__btn { max-width: 100%; box-sizing: border-box; }
