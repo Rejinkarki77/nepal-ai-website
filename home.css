@@ -301,7 +301,7 @@ details, .faq details { border-radius: 18px !important; }
 /* ---- phones ---- */
 @media (max-width: 700px) {
   .stage { overflow: hidden; border-radius: 24px; }
-  .hero3d { width: 136%; max-width: none; margin-left: -14%; }
+  .hero3d { width: 118%; max-width: none; margin-left: -9%; }
   .hero2__grid { gap: var(--space-md); padding-top: var(--space-lg); }
   .hero2__actions { gap: var(--space-md); }
   .hero2__actions .btn { flex: 1 1 100%; justify-content: center; min-height: 50px; }
