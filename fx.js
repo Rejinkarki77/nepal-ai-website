@@ -30,3 +30,13 @@
   const v = document.querySelector(".hero3d");
   if (v && matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); }
 })();
+
+/* Pop-up for "WhatsApp AI that answers": opens on the same page, closes on Esc, the close button, outside click or the demo button. */
+(function () {
+  document.querySelectorAll("[data-pop]").forEach((b) => {
+    const d = document.getElementById(b.dataset.pop);
+    if (!d || typeof d.showModal !== "function") return;
+    b.addEventListener("click", () => d.showModal());
+    d.addEventListener("click", (e) => { if (e.target === d || e.target.closest("[data-close]")) d.close(); });
+  });
+})();
