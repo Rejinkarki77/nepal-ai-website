@@ -330,9 +330,6 @@ details, .faq details { border-radius: 18px !important; }
   .nav { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: var(--color-paper-2) !important; }
 }
 
-/* reserve the scene's height before the script mounts, so the strip below the hero does not jump down (layout shift) */
-.fx #hero-root { min-height: 560vh; min-height: 560svh; }
-@media (max-width: 860px) { .fx #hero-root { min-height: 520vh; min-height: 520svh; } }
 
 
 /* smooth scrolling: no always-running animation on the page background, no blurred bars over the moving scene */
