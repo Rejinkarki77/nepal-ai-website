@@ -6,10 +6,10 @@
   var KEY = "theme", root = document.documentElement;
   // entrance animations only when the visitor has not asked for reduced motion (set before first paint)
   if (!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) root.classList.add("fx");
-  var COLORS = { dark: "#17140f", light: "#faf6ef" };
+  var COLORS = { dark: "#0e131c", light: "#f4f8fb" };
 
   function saved() { try { var v = localStorage.getItem(KEY); return v === "light" || v === "dark" ? v : null; } catch (e) { return null; } }
-  function system() { return "light"; } // warm light is the default; dark only when the visitor chooses it
+  function system() { return "dark"; } // dark is the default; light only when the visitor chooses it
   function current() { return root.getAttribute("data-theme") || system(); }
 
   function paintMeta() {
@@ -18,7 +18,7 @@
   }
 
   var choice = saved();
-  if (choice) root.setAttribute("data-theme", choice);
+  root.setAttribute("data-theme", choice || "dark");
 
   function icon(mode) {
     var ns = "http://www.w3.org/2000/svg", s = document.createElementNS(ns, "svg");

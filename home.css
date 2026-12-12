@@ -289,3 +289,11 @@ details, .faq details { border-radius: 18px !important; }
   .flow::after { animation: none; display: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* dark is the default: a deeper contact band and a dark form card so the section is not glaring */
+:root[data-theme="dark"] #contact { background: oklch(25% 0.075 260) !important; }
+:root[data-theme="dark"] #contact form, :root[data-theme="dark"] #lead { background: oklch(21% 0.03 255) !important; color: var(--color-ink) !important; box-shadow: 0 0 0 1px oklch(34% 0.05 258); }
+:root[data-theme="dark"] #contact form label, :root[data-theme="dark"] #contact form .note, :root[data-theme="dark"] #contact form .note a { color: var(--color-ink-2) !important; }
+:root[data-theme="dark"] #lead input, :root[data-theme="dark"] #lead textarea, :root[data-theme="dark"] .dd__btn { background: oklch(17% 0.03 255) !important; color: var(--color-ink) !important; }
+:root[data-theme="dark"] #contact form .btn { background: var(--color-accent) !important; color: var(--color-accent-ink) !important; }
+:root[data-theme="dark"] #contact dl > div { background: oklch(100% 0 0 / .07) !important; }
