@@ -1,5 +1,5 @@
 /* Scroll story: the 3D scene stays pinned and moves through its details as the page scrolls. */
-.story { position: relative; height: 560vh; }
+.story { position: relative; height: 560vh; height: 560svh; }
 .story__pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-xl); align-items: center; padding: 84px max(var(--space-lg), calc((100vw - var(--container)) / 2 + var(--gutter))) 40px; }
 .story__text { position: relative; min-height: 360px; }
 .story__step { position: absolute; left: 0; top: 50%; width: 100%; transform: translateY(calc(-50% + 18px)); opacity: 0; pointer-events: none; transition: opacity .5s cubic-bezier(.22,1,.36,1), transform .5s cubic-bezier(.22,1,.36,1); }
@@ -13,7 +13,7 @@
 .story__canvas { width: 100%; height: min(78vh, 700px); display: block; }
 
 @media (max-width: 860px) {
-  .story { height: 520vh; }
+  .story { height: 520vh; height: 520svh; }
   .story__pin { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 48%) minmax(0, 1fr); gap: 0; padding: 70px var(--space-md) 84px; align-items: start; }
   .story__pin > .story__canvas { grid-row: 1; height: 100%; }
   .story__text { grid-row: 2; min-height: 0; height: 100%; }

@@ -170,7 +170,7 @@ body::before { content: ""; position: fixed; inset: -25%; z-index: -1; pointer-e
     radial-gradient(38% 34% at 18% 24%, oklch(90% 0.07 235 / .85), transparent 70%),
     radial-gradient(34% 38% at 82% 18%, oklch(93% 0.06 205 / .9), transparent 70%),
     radial-gradient(42% 38% at 62% 84%, oklch(91% 0.06 255 / .85), transparent 70%);
-  animation: ice-move 28s ease-in-out infinite alternate; }
+  }
 @keyframes ice-move { from { transform: translate3d(-3%, -2%, 0) scale(1); } to { transform: translate3d(4%, 3%, 0) scale(1.1) rotate(2deg); } }
 :root[data-theme="dark"] body::before { background:
     radial-gradient(38% 34% at 18% 24%, oklch(30% 0.09 250 / .7), transparent 70%),
@@ -331,5 +331,13 @@ details, .faq details { border-radius: 18px !important; }
 }
 
 /* reserve the scene's height before the script mounts, so the strip below the hero does not jump down (layout shift) */
-.fx #hero-root { min-height: 560vh; }
-@media (max-width: 860px) { .fx #hero-root { min-height: 520vh; } }
+.fx #hero-root { min-height: 560vh; min-height: 560svh; }
+@media (max-width: 860px) { .fx #hero-root { min-height: 520vh; min-height: 520svh; } }
+
+
+/* smooth scrolling: no always-running animation on the page background, no blurred bars over the moving scene */
+body::before { animation: none !important; }
+.nav, .nav * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.nav { background: color-mix(in oklab, var(--color-paper) 92%, transparent) !important; }
+/* animations below the hero only run while they are on screen (fx.js toggles .is-off) */
+.is-off, .is-off *, .is-off::before, .is-off::after { animation-play-state: paused !important; }

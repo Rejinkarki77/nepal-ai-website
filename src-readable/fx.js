@@ -50,3 +50,11 @@
   document.querySelectorAll(".duo__a, .duo__b, .pop__x").forEach(() => {});
   document.querySelectorAll(".duo__a, .duo__b").forEach((el, i) => { el.style.setProperty("--rd", i); el.classList.add("reveal"); io.observe(el); });
 })();
+
+
+/* Pause the endless animations (ticker, flow dot, drifting project pictures) while they are off screen, so they never use the main thread during the hero scroll. */
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("is-off", !e.isIntersecting)), { rootMargin: "100px" });
+  document.querySelectorAll(".ticker, .flow, .work__list").forEach((el) => { el.classList.add("is-off"); io.observe(el); });
+})();
