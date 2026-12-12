@@ -348,3 +348,13 @@ body::before { animation: none !important; }
 .eyebrow2, .why__list span, .work__m, .pop__eyebrow { font-size: 13px; }
 .duo h2 em, .why__head h2 em, .work__head h2 em { font-weight: 400; }
 :root[data-theme="dark"] .eyebrow2 { color: oklch(78% 0.10 235); }
+
+
+/* ---- polish: no italic accent words (roman, coloured), no auto-scrolling ticker, readable labels on the navy band ---- */
+h1 em, h2 em, h3 em { font-style: normal !important; font-weight: inherit; }
+.work .eyebrow2 { color: oklch(80% 0.09 230); }
+.ticker { display: block; overflow: visible; -webkit-mask-image: none; mask-image: none; padding-block: 16px; }
+.ticker__track { animation: none !important; flex-wrap: wrap; justify-content: center; min-width: 0; padding: 0 var(--space-md); gap: 10px; }
+.ticker__track[hidden] { display: none; }
+.pop .m time { font-size: 11px; color: #5b5f66; }
+.pop .m small { color: #5b5f66; }
