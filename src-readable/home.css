@@ -338,3 +338,13 @@ body::before { animation: none !important; }
 .nav { background: color-mix(in oklab, var(--color-paper) 92%, transparent) !important; }
 /* animations below the hero only run while they are on screen (fx.js toggles .is-off) */
 .is-off, .is-off *, .is-off::before, .is-off::after { animation-play-state: paused !important; }
+
+/* ---- typography: one heading scale, readable labels ---- */
+:root { --h2: clamp(2rem, 1.2rem + 2.8vw, 3.5rem); --h2-col: clamp(1.9rem, 1.2rem + 2.2vw, 3.1rem); }
+.section h2, #contact h2 { font-size: var(--h2); line-height: 1.1; letter-spacing: -0.01em; font-weight: 500; }
+.work__head h2, .duo h2, .why__head h2 { font-size: var(--h2-col); line-height: 1.1; letter-spacing: -0.01em; font-weight: 500; max-width: 16ch; }
+.work__head h2 { max-width: 12ch; }
+.faq summary { line-height: 1.3; }
+.eyebrow2, .why__list span, .work__m, .pop__eyebrow { font-size: 13px; }
+.duo h2 em, .why__head h2 em, .work__head h2 em { font-weight: 400; }
+:root[data-theme="dark"] .eyebrow2 { color: oklch(78% 0.10 235); }
