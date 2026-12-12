@@ -1,7 +1,7 @@
 /* Editorial home page: cream paper, near-black ink, forest green panels, one terracotta accent.
    Square-edged panels separated by hairlines, a serif for headings with one italic word, small mono labels. */
 
-:root { --mono: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+:root { --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 body { background: var(--color-paper); color: var(--color-ink); }
 
 /* ---- buttons: black pills with an arrow; outlined for secondary ---- */

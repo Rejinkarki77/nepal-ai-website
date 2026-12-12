@@ -177,3 +177,14 @@ html, body { max-width: 100%; overflow-x: hidden; overscroll-behavior-x: none; t
 @supports (overflow: clip) { html, body { overflow-x: clip; } }
 .split > *, .container > * { min-width: 0; }
 #lead, #lead > div, #lead input, #lead textarea, .dd, .dd__btn { max-width: 100%; box-sizing: border-box; }
+
+
+/* ---- Nepali (Devanagari) typography: no negative tracking, taller lines for the vowel signs above and below the letters, no tiny text ---- */
+:root:lang(ne) h1, :root:lang(ne) h2, :root:lang(ne) h3, :root:lang(ne) summary { letter-spacing: 0 !important; }
+:root:lang(ne) h1 { line-height: 1.3 !important; }
+:root:lang(ne) h2 { line-height: 1.32 !important; }
+:root:lang(ne) h3, :root:lang(ne) summary { line-height: 1.4 !important; }
+:root:lang(ne) p, :root:lang(ne) li, :root:lang(ne) dd, :root:lang(ne) label { line-height: 1.7; }
+:root:lang(ne) small, :root:lang(ne) .note, :root:lang(ne) .phone small { font-size: max(13px, 0.8125rem); line-height: 1.55; }
+:root:lang(ne) .phone .bubble, :root:lang(ne) .phone__who span { line-height: 1.55; }
+:root:lang(ne) em, :root:lang(ne) i { font-style: normal; } /* Devanagari has no italic; the browser would slant it artificially */
