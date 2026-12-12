@@ -24,3 +24,9 @@
     slides[i].classList.add("is-on");
   }, 1500);
 })();
+
+/* Hero 3D loop: keep it still (poster frame) for people who ask for reduced motion. */
+(function () {
+  const v = document.querySelector(".hero3d");
+  if (v && matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); }
+})();

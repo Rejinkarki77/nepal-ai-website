@@ -150,3 +150,8 @@ details { border-radius: 4px; }
 .js .trades li.pill-wait { opacity: 1 !important; transform: none !important; }
 .mandala-bg, .aura { display: none !important; }
 h1, h3, .phone__av, .trust__row strong { font-weight: 500 !important; }
+
+/* ---- hero: Blender-rendered loop (tablet and WhatsApp chat floating in 3D) ---- */
+.hero2__visual { min-height: 0; }
+.hero3d { display: block; width: 100%; height: auto; aspect-ratio: 900 / 630; background: transparent; }
+@media (max-width: 960px) { .hero3d { max-width: 620px; margin-inline: auto; } }
