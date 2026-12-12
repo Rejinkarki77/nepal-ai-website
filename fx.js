@@ -12,3 +12,15 @@
   if (document.readyState === "complete") setTimeout(live, 300); else addEventListener("load", () => setTimeout(live, 300), { once: true });
   setTimeout(live, 2500); // never leave the chat hidden
 })();
+
+/* Hero showcase: Wave Fitness, NEXAFLOW, Atomy, one every 1.5 s. */
+(function () {
+  const slides = document.querySelectorAll(".tablet .slide");
+  if (slides.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let i = 0;
+  setInterval(() => {
+    slides[i].classList.remove("is-on");
+    i = (i + 1) % slides.length;
+    slides[i].classList.add("is-on");
+  }, 1500);
+})();

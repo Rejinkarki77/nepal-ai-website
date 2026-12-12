@@ -29,8 +29,12 @@ h1 em, h2 em { font-style: italic; font-weight: 400; color: var(--color-forest);
 .hero2__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); margin-bottom: var(--space-lg); }
 .hero2__note { margin: 0; font-size: var(--text-sm); color: var(--color-muted); max-width: 44ch; }
 .hero2__visual { position: relative; min-height: 560px; }
-.tablet { position: absolute; left: 0; top: 40px; width: 82%; margin: 0; padding: 14px; border-radius: 22px; background: oklch(22% 0.01 250); transform: rotate(-3deg); box-shadow: 0 30px 60px -30px oklch(25% 0.03 85 / 0.55); }
-.tablet img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.tablet { position: absolute; left: 0; top: 40px; width: 82%; aspect-ratio: 8 / 5; margin: 0; transform: rotate(-3deg); }
+.tablet .slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 10px; box-shadow: 0 24px 50px -28px oklch(25% 0.03 85 / 0.55); opacity: 0; transition: opacity .2s; }
+.tablet .slide.is-on { opacity: 1; }
+.slide--brand { display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; text-align: center; background: var(--color-paper-2); border: 1px solid var(--color-rule); }
+.slide--brand img { width: min(70%, 320px); height: auto; }
+.slide--brand p { margin: 0; font: 500 clamp(1rem, .8rem + .8vw, 1.4rem) var(--font-display); color: var(--color-ink-2); }
 .hero2 .hero__phone { position: absolute; right: 0; bottom: 0; width: 46%; z-index: 2; }
 .hero2 .hero__phone .phone { width: 100%; height: 520px; border-radius: 40px; box-shadow: 0 30px 60px -28px oklch(25% 0.03 85 / 0.6); }
 .hero2 .hero__phone .note { display: none; }
