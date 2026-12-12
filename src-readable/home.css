@@ -323,3 +323,9 @@ details, .faq details { border-radius: 18px !important; }
 .why__head h2 { margin: 0; font-size: clamp(2.1rem, 1.3rem + 2.6vw, 3.6rem); line-height: 1.08; letter-spacing: -0.01em; }
 .why__head h2 em { font-style: italic; font-weight: 400; color: var(--color-accent-hi); }
 .why__head .eyebrow2 { max-width: none; margin-bottom: var(--space-md); }
+
+/* phones: no animated full-screen gradient and no blurred menu bar over the moving picture, they cost frames on weaker GPUs */
+@media (max-width: 860px) {
+  body::before { animation: none; }
+  .nav { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: var(--color-paper-2) !important; }
+}
