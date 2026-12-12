@@ -153,7 +153,7 @@ h1, h3, .phone__av, .trust__row strong { font-weight: 500 !important; }
 
 /* ---- hero: Blender-rendered loop (tablet and WhatsApp chat floating in 3D) ---- */
 .hero2__visual { min-height: 0; }
-.hero3d { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 857; background: transparent; }
+.hero3d { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 818; background: transparent; }
 @media (max-width: 960px) { .hero3d { max-width: 620px; margin-inline: auto; } }
 
 /* dark theme: the outlined nav button keeps light text (the generic dark .btn rule made it invisible) */

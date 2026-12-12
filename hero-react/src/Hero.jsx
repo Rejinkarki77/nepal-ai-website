@@ -61,9 +61,9 @@ export default function Hero() {
         </div>
         <div className="hero2__visual stage" ref={tilt}>
           <div className="stage__card">
-            <video className="hero3d" autoPlay muted loop playsInline preload="auto" poster="/media/hero-motion-poster.webp?v=3" width="1200" height="857"
+            <video className="hero3d" autoPlay muted loop playsInline preload="auto" poster="/media/hero-3d-real-poster.webp?v=4" width="1200" height="818"
               aria-label="A website and a WhatsApp chat floating in 3D: the assistant answers a customer's cake order">
-              <source src="/media/hero-motion.webm?v=3" type="video/webm" />
+              <source src="/media/hero-3d-real.webm?v=4" type="video/webm" />
             </video>
           </div>
         </div>
