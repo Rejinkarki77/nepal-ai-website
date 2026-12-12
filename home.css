@@ -139,3 +139,14 @@ details { border-radius: 4px; }
   .work__list a { grid-template-columns: minmax(0, 1fr); grid-template-areas: "n" "m" "go" "img"; min-height: 0; padding: var(--space-lg); }
   .work__list img { margin: var(--space-sm) 0 0; max-height: 180px; }
 }
+
+/* ---- unslop pass: no hover lifts, no scaled featured plan, no decorative mandalas or blurred auras, weights 400-500 ---- */
+.rules--cards > li, .rules--tiles > li, .trades li, .plans > .plan, .plans > .plan--feat, .faq details, .contact dl > div,
+.footer__links a, .hero__proof li, #lead .btn, .hero__actions .btn, .nav__cta, .btn { transform: none !important; }
+.rules--cards > li:hover, .rules--cards > li:focus-within, .rules--tiles > li:hover, .rules--tiles > li:focus-within,
+.trades li:hover, .plans > .plan:hover, .plans > .plan:focus-within, .plans > .plan--feat:hover, .plans > .plan--feat:focus-within,
+.faq details:hover, .contact dl > div:hover, #lead .btn:hover:not(:disabled), .btn:hover, .nav__cta:hover { transform: none !important; box-shadow: none; }
+.steps > li:hover::before, .steps > li:focus-within::before { transform: none !important; }
+.js .trades li.pill-wait { opacity: 1 !important; transform: none !important; }
+.mandala-bg, .aura { display: none !important; }
+h1, h3, .phone__av, .trust__row strong { font-weight: 500 !important; }
