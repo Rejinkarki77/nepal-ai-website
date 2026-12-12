@@ -40,3 +40,13 @@
     d.addEventListener("click", (e) => { if (e.target === d || e.target.closest("[data-close]")) d.close(); });
   });
 })();
+
+/* Scroll reveals: cards and rows rise in once as they enter the screen. Added by script, so with no script everything just shows. */
+(function () {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  const groups = [".rules--cards", ".rules--tiles", ".plans", ".faq", ".work__list", ".why__list", ".steps", ".trades"];
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+  groups.forEach((g) => document.querySelectorAll(g).forEach((box) => [...box.children].forEach((el, i) => { el.style.setProperty("--rd", i); el.classList.add("reveal"); io.observe(el); })));
+  document.querySelectorAll(".duo__a, .duo__b, .pop__x").forEach(() => {});
+  document.querySelectorAll(".duo__a, .duo__b").forEach((el, i) => { el.style.setProperty("--rd", i); el.classList.add("reveal"); io.observe(el); });
+})();

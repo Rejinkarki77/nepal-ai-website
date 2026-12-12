@@ -266,3 +266,26 @@ details, .faq details { border-radius: 18px !important; }
 :root[data-theme="dark"] .trust { background: oklch(22% 0.03 255 / .6) !important; }
 :root[data-theme="dark"] .section--band { background: oklch(22% 0.03 255 / .5) !important; }
 :root[data-theme="dark"] .duo__a { background: oklch(22% 0.03 255 / .8); border-color: oklch(32% 0.04 255); }
+
+/* ---- motion graphics: business ticker, message packet on the flow, scroll reveals. All off for reduced motion. ---- */
+.ticker { display: flex; overflow: hidden; padding-block: 14px; border-bottom: 1px solid var(--color-rule); background: oklch(100% 0 0 / .4); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.ticker__track { flex: none; display: flex; gap: 12px; margin: 0; padding: 0 6px; list-style: none; min-width: 100%; justify-content: space-around; animation: tick 38s linear infinite; }
+.ticker:hover .ticker__track { animation-play-state: paused; }
+.ticker li { flex: none; padding: 7px 16px; border-radius: 999px; background: var(--color-paper-2); box-shadow: inset 0 0 0 1px var(--color-rule); font-size: var(--text-sm); color: var(--color-ink-2); white-space: nowrap; }
+@keyframes tick { to { transform: translateX(-100%); } }
+:root[data-theme="dark"] .ticker { background: oklch(22% 0.03 255 / .5); }
+
+.flow { position: relative; }
+.flow::before { content: ""; position: absolute; left: 17px; top: 24px; bottom: 24px; width: 1px; background: oklch(46% 0.08 258); }
+.flow::after { content: ""; position: absolute; left: 13px; top: 24px; width: 9px; height: 9px; border-radius: 50%; background: oklch(84% 0.09 225); box-shadow: 0 0 0 7px oklch(84% 0.09 225 / .16); animation: packet 4.2s cubic-bezier(.65, 0, .35, 1) infinite alternate; }
+@keyframes packet { from { top: 24px; } to { top: calc(100% - 33px); } }
+.flow b { position: relative; z-index: 1; background: oklch(27% 0.07 258); }
+
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.22, 1, .36, 1), transform .7s cubic-bezier(.22, 1, .36, 1); transition-delay: calc(var(--rd, 0) * 70ms); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker__track { animation: none; } .ticker { overflow-x: auto; }
+  .flow::after { animation: none; display: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
