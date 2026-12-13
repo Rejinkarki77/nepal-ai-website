@@ -369,3 +369,14 @@ h1 em, h2 em, h3 em { font-style: normal !important; font-weight: inherit; }
 .flow::after { display: none; }
 .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
 .btn, .link, .popbtn, [role="tab"], .nav__links a, summary { font-weight: 500; }
+
+/* ---- circuit flow on the "WhatsApp AI that answers" steps (asked for): a trace with right-angle jogs and a signal running down it ---- */
+.flow::before, .flow::after { display: none; }
+.flow__circuit { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+.flow__trace { fill: none; stroke: oklch(48% 0.09 258); stroke-width: 2; stroke-linejoin: round; }
+.flow__stub { fill: none; stroke: oklch(48% 0.09 258); stroke-width: 1.5; }
+.flow__dot { fill: oklch(72% 0.10 235); }
+.flow__pulse { fill: none; stroke: oklch(86% 0.09 225); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 0.06 0.94; animation: flow-run 3.4s linear infinite; }
+@keyframes flow-run { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -1; } }
+@media (prefers-reduced-motion: reduce) { .flow__pulse { animation: none; stroke-dasharray: none; stroke: oklch(60% 0.1 240); } }
+.flow li > b { position: relative; z-index: 1; }

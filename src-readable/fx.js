@@ -58,3 +58,29 @@
   const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("is-off", !e.isIntersecting)), { rootMargin: "100px" });
   document.querySelectorAll(".ticker, .flow, .work__list").forEach((el) => { el.classList.add("is-off"); io.observe(el); });
 })();
+
+/* Circuit flow: the line through the five steps of "WhatsApp AI that answers" is drawn as a circuit trace (right-angle jogs, side stubs ending in dots) with a signal that runs down it. Built from the real positions of the step circles, redrawn on resize. */
+(function () {
+  const flow = document.querySelector(".flow");
+  if (!flow) return;
+  const NS = "http://www.w3.org/2000/svg";
+  const mk = (n, c, a) => { const e = document.createElementNS(NS, n); e.setAttribute("class", c); for (const k in a || {}) e.setAttribute(k, a[k]); return e; };
+  const svg = mk("svg", "flow__circuit", { "aria-hidden": "true", focusable: "false" });
+  const trace = mk("path", "flow__trace"), pulse = mk("path", "flow__pulse", { pathLength: "1" }), stubs = mk("g", "flow__stubs");
+  svg.append(trace, stubs, pulse); flow.prepend(svg);
+  function draw() {
+    const nodes = [...flow.querySelectorAll("li > b")]; if (nodes.length < 2) return;
+    const fr = flow.getBoundingClientRect();
+    const p = nodes.map((b) => { const r = b.getBoundingClientRect(); return { x: r.left - fr.left + r.width / 2, y: r.top - fr.top + r.height / 2, h: r.height }; });
+    const x = p[0].x, J = 10, S = 22; let d = `M${x} ${p[0].y}`; stubs.replaceChildren();
+    for (let i = 0; i < p.length - 1; i++) {
+      const a = p[i].y, b = p[i + 1].y, len = b - a, y1 = a + len * 0.28, y2 = a + len * 0.62;
+      d += ` V${y1} H${x + J} V${y2} H${x} V${b}`;
+      stubs.append(mk("path", "flow__stub", { d: `M${x + J} ${y1} H${x + J + S}` }), mk("circle", "flow__dot", { cx: x + J + S, cy: y1, r: 3 }));
+    }
+    trace.setAttribute("d", d); pulse.setAttribute("d", d);
+  }
+  draw();
+  if ("ResizeObserver" in window) new ResizeObserver(draw).observe(flow); else addEventListener("resize", draw);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+})();
