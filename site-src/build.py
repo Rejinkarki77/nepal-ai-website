@@ -118,7 +118,7 @@ def page(L, path, title, desc, main, alt=None, ld=None, robots='index, follow, m
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{u}">
 <meta property="og:locale" content="{'en_US' if L['lang'] == 'en' else 'ne_NP'}">
-<meta property="og:image" content="{BASE}/images/og-image.jpg?v=5">
+<meta property="og:image" content="{BASE}/images/og-image.jpg?v=6">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Nexaflow. Make what’s next flow.">
@@ -151,8 +151,9 @@ for L in (EN, NE):
     R, O, lang = L['root'], L['other'], L['lang']
 
     hero = f'''<section class="hero ink">
+<div class="field" data-field aria-hidden="true" lang="en"></div>
 <div class="wrap"><div>{eyebrow(L['eyebrow'])}<h1>{L['h1']}</h1><p class="text">{L['line']}</p><div class="btns">{btn(R + 'services/', L['explore'])}{btn(book(L), L['talk_us'], 'line')}</div></div>
-<div class="art" data-field aria-hidden="true" lang="en">{''.join(f'<span>{x}</span>' for x in L['art'])}<i></i><i></i><i></i><i></i></div></div>
+<p class="stamp" aria-hidden="true" lang="en"><span>{L['art'][2]}</span><span>{L['art'][3]}</span></p></div>
 </section>'''
     feat = '<div class="cards">' + ''.join(f'<a class="card" href="{R}services/#{k}">{tile(k)}<span class="no">{num(L, i + 1)}</span><h3>{L["serv"][k][0]}</h3><p>{L["serv"][k][1]}</p></a>' for i, k in enumerate(FEATURED)) + '</div>'
     about = f'''<div class="two"><div>{eyebrow(L['about_e'], 3, L)}<h2>{L['about_h']}</h2><p class="text">{L['about_p']}</p>{go(R + 'about/', L['about_more'])}</div>

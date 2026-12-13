@@ -23,11 +23,12 @@ if (menu) {
   addEventListener("keydown", (e) => { if (e.key === "Escape" && links.classList.contains("open")) { set(false); menu.focus(); } });
 }
 
-/* the field study in the hero: 46 contour lines between a small shape and a large one, both traced from the Figma design.
-   They drift slowly and lean a little towards the mouse. Stops off screen; stays still for people who ask for less motion. */
-const art = $("[data-field]");
-if (art) {
-  const W = 548, H = 490, CX = 282, CY = 243, RINGS = 46, STEPS = 168, TAU = Math.PI * 2;
+/* the wave behind the hero: contour lines between a small shape and a large one, both traced from the Figma design.
+   New lines are born at the centre and travel outward without end, while the whole shape sways and leans towards the mouse.
+   Stops off screen; stays still for people who ask for less motion. */
+const field = $("[data-field]");
+if (field) {
+  const PER = 40, REACH = 2.6, STEPS = 144, TAU = Math.PI * 2, SPEED = 1.5; // lines per shape, how far they travel, points per line, lines born per second
   const INNER = [[-109, 42], [-79, 26], [-25, 50], [-5, 57], [12, 51], [48, 36], [83, 43], [110, 46], [139, 46], [168, 39], [193, 57], [206, 67], [231, 55]];
   const OUTER = [[-98, 109], [-70, 168], [-39.5, 259], [-15, 340], [12.5, 272], [29, 259], [43.5, 267], [75, 236], [101.5, 202], [135.5, 175], [167, 289], [181, 338], [203, 306], [215, 232], [230, 163]];
   const round = (pts) => Array.from({ length: STEPS }, (_, k) => { // smooth closed curve through the traced points
@@ -40,34 +41,38 @@ if (art) {
   });
   const inner = round(INNER), outer = round(OUTER), ang = inner.map((_, k) => (k / STEPS) * TAU - Math.PI), cos = ang.map(Math.cos), sin = ang.map(Math.sin);
   const canvas = document.createElement("canvas"), g = canvas.getContext("2d"), lean = { x: 0, y: 0, tx: 0, ty: 0 };
-  art.prepend(canvas);
-  let scale = 1, line, glow, time = 0, last = 0, id = 0, seen = false;
+  field.prepend(canvas);
+  let w = 0, h = 0, dpr = 1, size = 1, cx = 0, cy = 0, line, glow, time = 0, last = 0, id = 0, seen = false;
   const draw = () => {
-    g.setTransform(scale, 0, 0, scale, 0, 0); g.clearRect(0, 0, W, H);
-    g.fillStyle = glow; g.fillRect(0, 0, W, H); g.strokeStyle = line; g.lineWidth = 1.1;
-    for (let i = 0; i < RINGS; i++) {
-      const t = i / (RINGS - 1), x0 = CX + lean.x * (1 - t), y0 = CY + lean.y * (1 - t), sway = 0.006 + 0.016 * t;
-      g.globalAlpha = (i % 2 ? 0.5 : 0.86) * (1 - 0.25 * t); g.beginPath();
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h); g.fillStyle = glow; g.fillRect(0, 0, w, h);
+    g.setTransform(dpr * size, 0, 0, dpr * size, dpr * cx, dpr * cy); g.strokeStyle = line; g.lineWidth = 1.15 / size;
+    const flow = time * SPEED, born = Math.floor(flow), part = flow - born;
+    for (let i = 0; i < PER * REACH; i++) {
+      const t = (i + part) / PER, near = Math.min(1, (i + part) / 2.5), far = t < 0.9 ? 1 : Math.max(0, 1 - (t - 0.9) / (REACH - 0.95)); // fade in at birth, fade out on the way
+      g.globalAlpha = ((i - born) & 1 ? 0.46 : 0.82) * near * (0.12 + 0.88 * far * far); g.beginPath();
+      const x0 = lean.x * Math.max(0, 1 - t * 0.5), y0 = lean.y * Math.max(0, 1 - t * 0.5), sway = 0.02 + 0.035 * Math.min(t, 1.2);
       for (let k = 0; k <= STEPS; k++) {
-        const j = k % STEPS, a = ang[j], r = (inner[j] + (outer[j] - inner[j]) * t) * (1 + sway * Math.sin(2 * a - time * 0.55 + t * 3.2) + sway * 0.8 * Math.sin(3 * a + time * 0.4 - t * 2.4));
+        const j = k % STEPS, a = ang[j], r = (inner[j] + (outer[j] - inner[j]) * t) * (1 + sway * Math.sin(2 * a - time * 0.8 + t * 3.2) + sway * 0.8 * Math.sin(3 * a + time * 0.6 - t * 2.4));
         k ? g.lineTo(x0 + r * cos[j], y0 + r * sin[j]) : g.moveTo(x0 + r * cos[j], y0 + r * sin[j]);
       }
       g.stroke();
     }
     g.globalAlpha = 1;
   };
-  const size = () => {
-    const w = art.clientWidth || W; scale = (w / W) * Math.min(devicePixelRatio || 1, 2); canvas.width = Math.round(W * scale); canvas.height = Math.round(H * scale);
-    line = g.createRadialGradient(190, 112, 0, 190, 112, 430); [[0, "#FFB993"], [0.3, "#E08E69"], [0.55, "#A8654B"], [0.78, "#B8795B"], [1, "#8A5642"]].forEach(([p, c]) => line.addColorStop(p, c));
-    glow = g.createRadialGradient(306, 236, 0, 306, 236, 215); [[0, "rgba(128,58,36,.6)"], [0.45, "rgba(110,52,34,.3)"], [1, "rgba(120,55,34,0)"]].forEach(([p, c]) => glow.addColorStop(p, c));
+  const fit = () => {
+    w = field.clientWidth; h = field.clientHeight; if (!w || !h) return;
+    dpr = Math.min(devicePixelRatio || 1, 1.5); canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    const wide = w > 940; size = wide ? Math.max(1.15, Math.min(1.7, w / 1060)) : Math.max(0.72, w / 620); cx = w * (wide ? 0.715 : 0.56); cy = wide ? h * 0.5 : h - 190 * size;
+    line = g.createRadialGradient(-92, -131, 0, -92, -131, 430); [[0, "#FFB993"], [0.3, "#E08E69"], [0.55, "#A8654B"], [0.78, "#B8795B"], [1, "#8A5642"]].forEach(([p, c]) => line.addColorStop(p, c));
+    glow = g.createRadialGradient(cx + 24, cy - 7, 0, cx + 24, cy - 7, 300 * size); [[0, "rgba(128,58,36,.6)"], [0.45, "rgba(110,52,34,.28)"], [1, "rgba(120,55,34,0)"]].forEach(([p, c]) => glow.addColorStop(p, c));
     draw();
   };
   const tick = (now) => { const step = Math.min((now - last) / 1000, 0.05); last = now; time += step; const e = 1 - Math.pow(0.95, step * 60); lean.x += (lean.tx - lean.x) * e; lean.y += (lean.ty - lean.y) * e; draw(); id = requestAnimationFrame(tick); };
   const run = () => { cancelAnimationFrame(id); if (seen && !document.hidden && !matchMedia("(prefers-reduced-motion: reduce)").matches) { last = performance.now(); id = requestAnimationFrame(tick); } };
-  size(); new ResizeObserver(size).observe(art);
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(art);
+  fit(); new ResizeObserver(fit).observe(field);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(field);
   document.addEventListener("visibilitychange", run);
-  addEventListener("pointermove", (e) => { const r = art.getBoundingClientRect(), c = (v) => Math.max(-1, Math.min(1, v)); lean.tx = 22 * c((e.clientX - r.left - r.width / 2) / r.width); lean.ty = 16 * c((e.clientY - r.top - r.height / 2) / r.height); }, { passive: true });
+  addEventListener("pointermove", (e) => { const r = field.getBoundingClientRect(), c = (v) => Math.max(-1, Math.min(1, v)); lean.tx = 30 * c(((e.clientX - r.left) / r.width - 0.7) * 2); lean.ty = 20 * c(((e.clientY - r.top) / r.height - 0.5) * 2); }, { passive: true });
 }
 
 /* circuit line through the AI steps, drawn from the real position of each number */
