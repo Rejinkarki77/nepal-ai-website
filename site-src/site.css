@@ -789,7 +789,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus
     .section-header, .service-card, .work-card, .metric-card, .steps li, .contact-panel, .channel-card { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
     :is(.services-grid, .metrics-grid) > :nth-child(3n + 2), .steps li:nth-child(2) { animation-range: entry 8% entry 68%; }
     :is(.services-grid, .metrics-grid) > :nth-child(3n + 3), .steps li:nth-child(n + 3) { animation-range: entry 16% entry 80%; }
-    @keyframes rise { from { opacity: 0; translate: 0 36px; } }
+    @keyframes rise { from { translate: 0 56px; } } /* no fade: text must stay readable wherever the scroll stops */
   }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } .flow__pulse { animation: none; stroke-dasharray: none; stroke: none; } }

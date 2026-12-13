@@ -26,7 +26,10 @@ if (menu) {
 
 /* the 3D piece loads after the page is ready, so it never delays the text */
 const stage = $("[data-sculpture]");
-if (stage) (window.requestIdleCallback || setTimeout)(() => import(stage.dataset.src).then((m) => m.default(stage, stage.dataset.sculpture)).catch(() => {}));
+if (stage) {
+  const start = () => (window.requestIdleCallback || setTimeout)(() => import(stage.dataset.src).then((m) => m.default(stage, stage.dataset.sculpture)).catch(() => {}));
+  document.readyState === "complete" ? start() : addEventListener("load", start);
+}
 
 /* circuit line through the AI steps, drawn from the real position of each number */
 const flow = $(".flow");

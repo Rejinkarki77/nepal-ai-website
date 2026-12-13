@@ -13,7 +13,7 @@ function ring(radius, segments, color, opacity) {
   return new Line(new BufferGeometry().setFromPoints(points), line(color, opacity));
 }
 
-export default function sculpture(container, variant) {
+export default async function sculpture(container, variant) {
   let renderer;
   try { renderer = new WebGLRenderer({ antialias: true, alpha: true }); } catch { return; } // no WebGL: the page keeps its soft blue background
   const scene = new Scene(), camera = new PerspectiveCamera(40, 1, 0.1, 100), root = new Group(), inner = new Group();
@@ -69,6 +69,7 @@ export default function sculpture(container, variant) {
     cancelAnimationFrame(id); id = 0;
     if (seen && !document.hidden && !still) { last = performance.now(); id = requestAnimationFrame(tick); }
   };
+  await renderer.compileAsync(scene, camera); // prepares the materials in the background, so the page never freezes
   layout(); container.classList.add("is-ready");
   new ResizeObserver(layout).observe(container);
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(container);
