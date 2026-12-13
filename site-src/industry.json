@@ -1,0 +1,1594 @@
+{
+ "en/bakeries": {
+  "title": "WhatsApp Auto-Replies for Bakeries in Nepal | NEXAFLOW",
+  "desc": "Answer cake and bread questions on WhatsApp instantly: availability, custom messages, pickup times and orders. Set up for Nepali bakeries. Book a free demo.",
+  "h1": "Stop losing cake orders to slow replies",
+  "line": "A WhatsApp helper that answers at once and sends you a clear order.",
+  "btn": "Book a free demo",
+  "who": "Sample bakery",
+  "note": "* The chat is a sample, not a real customer.",
+  "chat": [
+   [
+    "in",
+    "Namaste! Birthday cake chha? 1 kg chocolate."
+   ],
+   [
+    "bot",
+    "Yes, we have it. Would you like a name written on it?"
+   ],
+   [
+    "in",
+    "Happy Birthday Sita"
+   ],
+   [
+    "bot",
+    "Noted. Pickup tomorrow at 4 PM? We will remind you."
+   ]
+  ],
+  "questions": [
+   "What your customers already ask you",
+   "These are the questions we set up first. The answers come from information you give us and approve.",
+   [
+    [
+     "Is the chocolate cake available today?",
+     "Answered from the list you keep up to date."
+    ],
+    [
+     "Can you write a name on it?",
+     "It asks for the message and adds it to the order."
+    ],
+    [
+     "What sizes and flavours do you have?",
+     "It shares your list, with the prices you set."
+    ],
+    [
+     "Can I pick it up tomorrow at 4 PM?",
+     "It collects the time and sends you the order to confirm."
+    ],
+    [
+     "Do you deliver to my area?",
+     "It answers from your delivery areas, or passes the chat to you."
+    ],
+    [
+     "Do you take eSewa or Khalti?",
+     "It shares your payment details. You confirm every payment."
+    ]
+   ]
+  ],
+  "build": [
+   "What we set up: bakery",
+   "Pick one thing or the whole set. Each one is built around how your business already works.",
+   [
+    [
+     "WhatsApp auto-replies",
+     "Instant answers about flavours, sizes, prices, hours and location."
+    ],
+    [
+     "Cake and bread orders",
+     "Size, flavour, message and pickup time collected into one clear order."
+    ],
+    [
+     "Festival offers",
+     "Messages for Dashain, Tihar and birthdays, only to customers who agreed to receive them."
+    ],
+    [
+     "Review requests",
+     "Happy customers are asked for a Google review."
+    ],
+    [
+     "Daily summary",
+     "Orders and open chats sent to you at closing time."
+    ]
+   ]
+  ],
+  "how": [
+   "How we work together",
+   "From first chat to going live, with a clear timeline agreed up front.",
+   [
+    [
+     "Free chat",
+     "Tell us how your business runs and which tasks eat your time."
+    ],
+    [
+     "We build it",
+     "We set up your assistant with your menu, prices and way of talking, in Nepali and English."
+    ],
+    [
+     "You test it",
+     "Try it yourself. We adjust until it sounds like you."
+    ],
+    [
+     "We launch it",
+     "We show your staff how to use it and stay close if you need help."
+    ]
+   ]
+  ],
+  "promises": [
+   "Our promises",
+   "",
+   [
+    [
+     "You approve every answer",
+     "The assistant only answers from what you approve. Anything unsure goes to you."
+    ],
+    [
+     "A real person can always take over",
+     "You decide whether customers are told it is an assistant."
+    ],
+    [
+     "You confirm every payment",
+     "The assistant shares your payment details. It never moves money."
+    ],
+    [
+     "Your customers’ details stay private",
+     "We collect only what is needed. No selling, no tracking cookies."
+    ]
+   ]
+  ],
+  "faq": [
+   "Questions owners ask",
+   [
+    [
+     "Can it take a custom cake order?",
+     "Yes. It collects size, flavour, the message to write and the pickup time, then sends you the order to confirm. You decide the price."
+    ],
+    [
+     "What if a customer asks something it does not know?",
+     "It says so, passes the chat to you, and you reply from your own WhatsApp."
+    ],
+    [
+     "Do I keep my WhatsApp number?",
+     "Yes. You keep your current number and we connect it through WhatsApp Business."
+    ]
+   ]
+  ],
+  "start": [
+   "Let’s have a chat",
+   "Book a free demo. No pressure, no obligation. We will show you what this could do for your business."
+  ],
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://nexaflownp.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Bakeries",
+      "item": "https://nexaflownp.com/for/bakeries/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "en",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "Can it take a custom cake order?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. It collects size, flavour, the message to write and the pickup time, then sends you the order to confirm. You decide the price."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "What if a customer asks something it does not know?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "It says so, passes the chat to you, and you reply from your own WhatsApp."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Do I keep my WhatsApp number?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. You keep your current number and we connect it through WhatsApp Business."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "en/cafes": {
+  "title": "WhatsApp Auto-Replies for Cafes in Nepal | NEXAFLOW",
+  "desc": "Answer cafe customers on WhatsApp even during the rush: hours, menu, table bookings and orders. Set up for Nepali cafes. Book a free demo.",
+  "h1": "Answer every cafe customer, even during the rush",
+  "line": "A WhatsApp helper that answers hours, menu and booking questions at once.",
+  "btn": "Book a free demo",
+  "who": "Sample cafe",
+  "note": "* The chat is a sample, not a real customer.",
+  "chat": [
+   [
+    "in",
+    "Aaja kati baje samma khulchha?"
+   ],
+   [
+    "bot",
+    "Namaste! We are open until 8 PM today. Would you like to order something?"
+   ],
+   [
+    "in",
+    "2 plate buff momo, delivery huncha?"
+   ],
+   [
+    "bot",
+    "Yes. Please send your location and we will confirm the delivery time."
+   ]
+  ],
+  "questions": [
+   "What your customers already ask you",
+   "These are the questions we set up first. The answers come from information you give us and approve.",
+   [
+    [
+     "What time do you open and close today?",
+     "Answered from your hours, including holidays you add."
+    ],
+    [
+     "Can I see the menu and prices?",
+     "It shares your menu with the prices you set."
+    ],
+    [
+     "Do you have a table for 4 at 7 PM?",
+     "It collects the details and sends you the booking to confirm."
+    ],
+    [
+     "Do you do delivery or takeaway?",
+     "It answers from your own rules, or passes the chat to you."
+    ],
+    [
+     "Can we book for a birthday?",
+     "It takes the date, group size and any notes for you to confirm."
+    ],
+    [
+     "Where exactly are you?",
+     "It sends your address and nearest landmark."
+    ]
+   ]
+  ],
+  "build": [
+   "What we set up: cafe",
+   "Pick one thing or the whole set. Each one is built around how your business already works.",
+   [
+    [
+     "WhatsApp auto-replies",
+     "Instant answers about hours, menu, prices and location."
+    ],
+    [
+     "Table bookings",
+     "Booking requests taken in chat, with a reminder before the visit."
+    ],
+    [
+     "Instagram and Facebook inbox",
+     "The same fast replies where many cafe customers message you."
+    ],
+    [
+     "Review requests",
+     "Happy customers are asked for a Google review."
+    ],
+    [
+     "Daily summary",
+     "Bookings and open chats sent to you at closing time."
+    ]
+   ]
+  ],
+  "how": [
+   "How we work together",
+   "From first chat to going live, with a clear timeline agreed up front.",
+   [
+    [
+     "Free chat",
+     "Tell us how your business runs and which tasks eat your time."
+    ],
+    [
+     "We build it",
+     "We set up your assistant with your menu, prices and way of talking, in Nepali and English."
+    ],
+    [
+     "You test it",
+     "Try it yourself. We adjust until it sounds like you."
+    ],
+    [
+     "We launch it",
+     "We show your staff how to use it and stay close if you need help."
+    ]
+   ]
+  ],
+  "promises": [
+   "Our promises",
+   "",
+   [
+    [
+     "You approve every answer",
+     "The assistant only answers from what you approve. Anything unsure goes to you."
+    ],
+    [
+     "A real person can always take over",
+     "You decide whether customers are told it is an assistant."
+    ],
+    [
+     "You confirm every payment",
+     "The assistant shares your payment details. It never moves money."
+    ],
+    [
+     "Your customers’ details stay private",
+     "We collect only what is needed. No selling, no tracking cookies."
+    ]
+   ]
+  ],
+  "faq": [
+   "Questions owners ask",
+   [
+    [
+     "Can it handle table bookings?",
+     "It collects the day, time, group size and name, then sends you the booking to confirm. You stay in control of your tables."
+    ],
+    [
+     "Will it work in Nepali?",
+     "Yes. It replies in English, Nepali or Romanized Nepali, matching how the customer writes."
+    ],
+    [
+     "What if I want to reply myself?",
+     "You can take over any chat at any time from your own WhatsApp."
+    ]
+   ]
+  ],
+  "start": [
+   "Let’s have a chat",
+   "Book a free demo. No pressure, no obligation. We will show you what this could do for your business."
+  ],
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://nexaflownp.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Cafes",
+      "item": "https://nexaflownp.com/for/cafes/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "en",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "Can it handle table bookings?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "It collects the day, time, group size and name, then sends you the booking to confirm. You stay in control of your tables."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Will it work in Nepali?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. It replies in English, Nepali or Romanized Nepali, matching how the customer writes."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "What if I want to reply myself?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "You can take over any chat at any time from your own WhatsApp."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "en/restaurants": {
+  "title": "WhatsApp Orders and Bookings for Restaurants in Nepal | NEXAFLOW",
+  "desc": "Take orders and bookings on WhatsApp without tying up your staff: menu, delivery, takeaway and party bookings. Set up for Nepali restaurants. Free demo.",
+  "h1": "Take orders and bookings on WhatsApp without tying up your staff",
+  "line": "A WhatsApp helper that handles routine questions and passes you the rest.",
+  "btn": "Book a free demo",
+  "who": "Sample restaurant",
+  "note": "* The chat is a sample, not a real customer.",
+  "chat": [
+   [
+    "in",
+    "Momo ko menu pathaidinu na."
+   ],
+   [
+    "bot",
+    "Namaste! Here is our momo menu: steam, fried and jhol. Which would you like?"
+   ],
+   [
+    "in",
+    "2 plate buff steam momo, delivery huncha?"
+   ],
+   [
+    "bot",
+    "Yes. Please send your location and we will confirm the delivery time and total."
+   ]
+  ],
+  "questions": [
+   "What your customers already ask you",
+   "These are the questions we set up first. The answers come from information you give us and approve.",
+   [
+    [
+     "Can you send the menu and prices?",
+     "It shares your menu with the prices you set."
+    ],
+    [
+     "Do you deliver to my area, and how long does it take?",
+     "It answers from your delivery rules, or passes the chat to you."
+    ],
+    [
+     "Can I order for takeaway?",
+     "It collects the items and pickup time into one clear order."
+    ],
+    [
+     "Can we book for a party of 15?",
+     "It takes date, group size and notes for you to confirm."
+    ],
+    [
+     "Do you take eSewa or Khalti?",
+     "It shares your payment details. You confirm every payment."
+    ],
+    [
+     "Are you open on holidays?",
+     "Answered from the hours and closures you give us."
+    ]
+   ]
+  ],
+  "build": [
+   "What we set up: restaurant",
+   "Pick one thing or the whole set. Each one is built around how your business already works.",
+   [
+    [
+     "WhatsApp auto-replies",
+     "Instant answers about menu, prices, hours, delivery and location."
+    ],
+    [
+     "Order taking",
+     "Items, quantity and delivery details collected into one clear order."
+    ],
+    [
+     "Table and party bookings",
+     "Booking requests taken in chat for you to confirm."
+    ],
+    [
+     "Daily summary",
+     "Orders, bookings and open chats sent to you at closing time."
+    ],
+    [
+     "Custom automation",
+     "Other repeat jobs, built around how your restaurant works."
+    ]
+   ]
+  ],
+  "how": [
+   "How we work together",
+   "From first chat to going live, with a clear timeline agreed up front.",
+   [
+    [
+     "Free chat",
+     "Tell us how your business runs and which tasks eat your time."
+    ],
+    [
+     "We build it",
+     "We set up your assistant with your menu, prices and way of talking, in Nepali and English."
+    ],
+    [
+     "You test it",
+     "Try it yourself. We adjust until it sounds like you."
+    ],
+    [
+     "We launch it",
+     "We show your staff how to use it and stay close if you need help."
+    ]
+   ]
+  ],
+  "promises": [
+   "Our promises",
+   "",
+   [
+    [
+     "You approve every answer",
+     "The assistant only answers from what you approve. Anything unsure goes to you."
+    ],
+    [
+     "A real person can always take over",
+     "You decide whether customers are told it is an assistant."
+    ],
+    [
+     "You confirm every payment",
+     "The assistant shares your payment details. It never moves money."
+    ],
+    [
+     "Your customers’ details stay private",
+     "We collect only what is needed. No selling, no tracking cookies."
+    ]
+   ]
+  ],
+  "faq": [
+   "Questions owners ask",
+   [
+    [
+     "Can it take delivery orders?",
+     "Yes. It collects the items, quantity and location, then sends you the order. You confirm the total and the delivery time."
+    ],
+    [
+     "Does it replace my staff?",
+     "No. It handles the routine questions so your staff can focus on guests. A real person can take over any chat."
+    ],
+    [
+     "What if the menu changes?",
+     "You send us the change, or tell us what to update. The assistant only answers from information you approve."
+    ]
+   ]
+  ],
+  "start": [
+   "Let’s have a chat",
+   "Book a free demo. No pressure, no obligation. We will show you what this could do for your business."
+  ],
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://nexaflownp.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Restaurants",
+      "item": "https://nexaflownp.com/for/restaurants/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "en",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "Can it take delivery orders?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. It collects the items, quantity and location, then sends you the order. You confirm the total and the delivery time."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Does it replace my staff?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "No. It handles the routine questions so your staff can focus on guests. A real person can take over any chat."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "What if the menu changes?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "You send us the change, or tell us what to update. The assistant only answers from information you approve."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "en/hotels": {
+  "title": "WhatsApp Auto-Replies for Hotels and Guest Houses in Nepal | NEXAFLOW",
+  "desc": "Answer room, rate and booking questions on WhatsApp day and night: availability, airport pickup and check-in. For Nepali hotels, guest houses and homestays.",
+  "h1": "Answer room and booking questions day and night",
+  "line": "A WhatsApp helper that answers guests at once and passes bookings to your front desk.",
+  "btn": "Book a free demo",
+  "who": "Sample guest house",
+  "note": "* The chat is a sample, not a real customer.",
+  "chat": [
+   [
+    "in",
+    "Do you have a double room for 3 nights from Friday?"
+   ],
+   [
+    "bot",
+    "Let me check for you. Could I have your name and how many guests?"
+   ],
+   [
+    "in",
+    "Anna, 2 guests. Airport pickup possible?"
+   ],
+   [
+    "bot",
+    "Yes, pickup can be arranged. I have passed your request to the front desk, who will confirm shortly."
+   ]
+  ],
+  "questions": [
+   "What your customers already ask you",
+   "These are the questions we set up first. The answers come from information you give us and approve.",
+   [
+    [
+     "Do you have a room for these dates?",
+     "It collects dates and guests, then passes the request to your front desk to confirm."
+    ],
+    [
+     "What are your rates?",
+     "It shares the rates you approve, or passes the chat to you."
+    ],
+    [
+     "Can you arrange airport pickup?",
+     "It takes the flight details and asks your front desk to confirm."
+    ],
+    [
+     "What time is check-in and check-out?",
+     "Answered from the times you give us."
+    ],
+    [
+     "How do I get to you from Thamel?",
+     "It sends your address, map link and nearest landmark."
+    ],
+    [
+     "Is breakfast included?",
+     "Answered from your own room and meal details."
+    ]
+   ]
+  ],
+  "build": [
+   "What we set up: hotel or guest house",
+   "Pick one thing or the whole set. Each one is built around how your business already works.",
+   [
+    [
+     "WhatsApp auto-replies",
+     "Instant answers about rooms, rates, check-in, directions and facilities."
+    ],
+    [
+     "Booking requests",
+     "Dates, guests and notes collected for your front desk to confirm."
+    ],
+    [
+     "Instagram and Facebook inbox",
+     "The same fast replies where many travellers write to you."
+    ],
+    [
+     "Review requests",
+     "Happy guests are asked for a Google review."
+    ],
+    [
+     "Daily summary",
+     "New requests and open chats sent to you each day."
+    ]
+   ]
+  ],
+  "how": [
+   "How we work together",
+   "From first chat to going live, with a clear timeline agreed up front.",
+   [
+    [
+     "Free chat",
+     "Tell us how your business runs and which tasks eat your time."
+    ],
+    [
+     "We build it",
+     "We set up your assistant with your menu, prices and way of talking, in Nepali and English."
+    ],
+    [
+     "You test it",
+     "Try it yourself. We adjust until it sounds like you."
+    ],
+    [
+     "We launch it",
+     "We show your staff how to use it and stay close if you need help."
+    ]
+   ]
+  ],
+  "promises": [
+   "Our promises",
+   "",
+   [
+    [
+     "You approve every answer",
+     "The assistant only answers from what you approve. Anything unsure goes to you."
+    ],
+    [
+     "A real person can always take over",
+     "You decide whether customers are told it is an assistant."
+    ],
+    [
+     "You confirm every payment",
+     "The assistant shares your payment details. It never moves money."
+    ],
+    [
+     "Your customers’ details stay private",
+     "We collect only what is needed. No selling, no tracking cookies."
+    ]
+   ]
+  ],
+  "faq": [
+   "Questions owners ask",
+   [
+    [
+     "Will it confirm bookings on its own?",
+     "No. It collects the details and passes the request to your front desk to confirm. You decide what is available and at what price."
+    ],
+    [
+     "Can it answer in other languages?",
+     "It works in English, Nepali and Romanized Nepali. Travellers who write in English get English answers."
+    ],
+    [
+     "Can staff take over a chat?",
+     "Yes. A real person can take over any chat at any time from your own WhatsApp."
+    ]
+   ]
+  ],
+  "start": [
+   "Let’s have a chat",
+   "Book a free demo. No pressure, no obligation. We will show you what this could do for your business."
+  ],
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://nexaflownp.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Hotels and guest houses",
+      "item": "https://nexaflownp.com/for/hotels/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "en",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "Will it confirm bookings on its own?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "No. It collects the details and passes the request to your front desk to confirm. You decide what is available and at what price."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can it answer in other languages?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "It works in English, Nepali and Romanized Nepali. Travellers who write in English get English answers."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can staff take over a chat?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. A real person can take over any chat at any time from your own WhatsApp."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "ne/bakeries": {
+  "title": "बेकरीका लागि WhatsApp अटो-जवाफ | NEXAFLOW",
+  "desc": "केकको उपलब्धता, नाम लेख्ने, पिकअप समय र अर्डरको प्रश्नको WhatsApp मा तुरुन्तै जवाफ। नेपाली बेकरीका लागि तयार पारिन्छ। निःशुल्क डेमो बुक गर्नुहोस्।",
+  "h1": "ढिलो जवाफले केकको अर्डर गुमाउन छोड्नुहोस्",
+  "line": "तुरुन्तै जवाफ दिने र तपाईंलाई स्पष्ट अर्डर पठाउने WhatsApp सहायक।",
+  "btn": "निःशुल्क डेमो बुक गर्नुहोस्",
+  "who": "नमुना बेकरी",
+  "note": "* नमुना कुराकानी, वास्तविक ग्राहक होइन।",
+  "chat": [
+   [
+    "in",
+    "Namaste! Birthday cake chha? 1 kg chocolate."
+   ],
+   [
+    "bot",
+    "छ, हामीसँग छ। केकमा नाम लेख्न चाहनुहुन्छ?"
+   ],
+   [
+    "in",
+    "Happy Birthday Sita"
+   ],
+   [
+    "bot",
+    "नोट गरियो। भोलि बेलुका ४ बजे लिन आउने? हामी सम्झाउँछौं।"
+   ]
+  ],
+  "questions": [
+   "तपाईंका ग्राहकले पहिले नै सोध्ने कुरा",
+   "यिनै प्रश्नको जवाफ हामी पहिला तयार गर्छौं। जवाफ तपाईंले दिएको र स्वीकृत गरेको जानकारीबाट आउँछ।",
+   [
+    [
+     "आज चकलेट केक छ?",
+     "तपाईंले अद्यावधिक राखेको सूचीबाट जवाफ दिन्छ।"
+    ],
+    [
+     "केकमा नाम लेखिदिन्छौ?",
+     "सन्देश सोधेर अर्डरमा थप्छ।"
+    ],
+    [
+     "कति साइज र स्वाद छन्?",
+     "तपाईंले तोकेको मूल्यसहित सूची पठाउँछ।"
+    ],
+    [
+     "भोलि ४ बजे लिन आउन मिल्छ?",
+     "समय लिएर तपाईंलाई पुष्टि गर्न अर्डर पठाउँछ।"
+    ],
+    [
+     "मेरो ठाउँमा डेलिभरी हुन्छ?",
+     "तपाईंका डेलिभरी क्षेत्रबाट जवाफ दिन्छ, नभए कुराकानी तपाईंलाई सुम्पन्छ।"
+    ],
+    [
+     "eSewa वा Khalti लिनुहुन्छ?",
+     "तपाईंको भुक्तानी विवरण पठाउँछ। हरेक भुक्तानी तपाईं आफैँ पुष्टि गर्नुहुन्छ।"
+    ]
+   ]
+  ],
+  "build": [
+   "हामी के तयार गर्छौं: बेकरी",
+   "एउटा मात्र रोज्नुहोस् वा सबै। हरेक कुरा तपाईंको व्यवसाय चल्ने तरिका अनुसार बनाइन्छ।",
+   [
+    [
+     "WhatsApp अटो-जवाफ",
+     "स्वाद, साइज, मूल्य, समय र ठेगानाबारे तुरुन्तै जवाफ।"
+    ],
+    [
+     "केक र पाउरोटीको अर्डर",
+     "साइज, स्वाद, सन्देश र पिकअप समय एउटै स्पष्ट अर्डरमा।"
+    ],
+    [
+     "चाडपर्वका अफर",
+     "दशैं, तिहार र जन्मदिनका सन्देश, पाउन मञ्जुर गरेका ग्राहकलाई मात्र।"
+    ],
+    [
+     "रिभ्यु अनुरोध",
+     "खुसी ग्राहकलाई Google रिभ्यु लेख्न भनिन्छ।"
+    ],
+    [
+     "दैनिक सारांश",
+     "बन्द गर्ने बेला अर्डर र खुला च्याट तपाईंलाई आउँछ।"
+    ]
+   ]
+  ],
+  "how": [
+   "हामी कसरी सँगै काम गर्छौं",
+   "पहिलो कुराकानीदेखि सुरु गर्नेसम्म, सुरुमै स्पष्ट समयतालिकासहित।",
+   [
+    [
+     "निःशुल्क कुराकानी",
+     "तपाईंको व्यवसाय कसरी चल्छ र कुन कामले धेरै समय खान्छ भन्नुहोस्।"
+    ],
+    [
+     "हामी बनाउँछौं",
+     "तपाईंको मेनु, मूल्य र बोल्ने तरिका अनुसार नेपाली र अंग्रेजीमा सहायक तयार गर्छौं।"
+    ],
+    [
+     "तपाईं जाँच्नुहुन्छ",
+     "आफैँ प्रयोग गरेर हेर्नुहोस्। तपाईंजस्तै नलागुन्जेल हामी मिलाउँछौं।"
+    ],
+    [
+     "सुरु गर्छौं",
+     "तपाईंका कर्मचारीलाई चलाउन सिकाउँछौं र आवश्यक परे नजिकै रहन्छौं।"
+    ]
+   ]
+  ],
+  "promises": [
+   "हाम्रा वचन",
+   "",
+   [
+    [
+     "हरेक जवाफ तपाईं स्वीकृत गर्नुहुन्छ",
+     "सहायकले तपाईंले स्वीकृत गरेको कुराबाट मात्र जवाफ दिन्छ। निश्चित नभएको कुरा तपाईंकहाँ आउँछ।"
+    ],
+    [
+     "वास्तविक व्यक्तिले जुनसुकै बेला लिन सक्छ",
+     "ग्राहकलाई यो सहायक हो भनी बताउने कि नबताउने तपाईं नै निर्णय गर्नुहुन्छ।"
+    ],
+    [
+     "हरेक भुक्तानी तपाईं आफैँ पुष्टि गर्नुहुन्छ",
+     "सहायकले तपाईंको भुक्तानी विवरण पठाउँछ। यसले पैसा सार्दैन।"
+    ],
+    [
+     "तपाईंका ग्राहकको विवरण गोप्य रहन्छ",
+     "आवश्यक जानकारी मात्र लिन्छौं। बेच्दैनौं, ट्र्याकिङ कुकी पनि छैन।"
+    ]
+   ]
+  ],
+  "faq": [
+   "मालिकहरूले सोध्ने प्रश्न",
+   [
+    [
+     "के यसले विशेष केकको अर्डर लिन सक्छ?",
+     "सक्छ। साइज, स्वाद, लेख्ने सन्देश र पिकअप समय लिएर तपाईंलाई पुष्टि गर्न अर्डर पठाउँछ। मूल्य तपाईं नै तोक्नुहुन्छ।"
+    ],
+    [
+     "ग्राहकले नजानेको कुरा सोधे के हुन्छ?",
+     "सहायकले नजानेको कुरा भन्छ, कुराकानी तपाईंलाई सुम्पन्छ, र तपाईं आफ्नै WhatsApp बाट जवाफ दिनुहुन्छ।"
+    ],
+    [
+     "मेरो WhatsApp नम्बर रहन्छ?",
+     "रहन्छ। तपाईंको हालको नम्बर नै रहन्छ र हामी WhatsApp Business मार्फत जोड्छौं।"
+    ]
+   ]
+  ],
+  "start": [
+   "कुरा गरौँ",
+   "निःशुल्क डेमो बुक गर्नुहोस्। कुनै दबाब छैन, कुनै बाध्यता छैन। यसले तपाईंको व्यवसायमा के गर्न सक्छ हामी देखाउँछौं।"
+  ],
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "गृहपृष्ठ",
+      "item": "https://nexaflownp.com/ne/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "बेकरी",
+      "item": "https://nexaflownp.com/ne/for/bakeries/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "ne",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "के यसले विशेष केकको अर्डर लिन सक्छ?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "सक्छ। साइज, स्वाद, लेख्ने सन्देश र पिकअप समय लिएर तपाईंलाई पुष्टि गर्न अर्डर पठाउँछ। मूल्य तपाईं नै तोक्नुहुन्छ।"
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "ग्राहकले नजानेको कुरा सोधे के हुन्छ?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "सहायकले नजानेको कुरा भन्छ, कुराकानी तपाईंलाई सुम्पन्छ, र तपाईं आफ्नै WhatsApp बाट जवाफ दिनुहुन्छ।"
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "मेरो WhatsApp नम्बर रहन्छ?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "रहन्छ। तपाईंको हालको नम्बर नै रहन्छ र हामी WhatsApp Business मार्फत जोड्छौं।"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "ne/cafes": {
+  "title": "क्याफेका लागि WhatsApp अटो-जवाफ | NEXAFLOW",
+  "desc": "भिडभाडको बेलामा पनि क्याफेका ग्राहकलाई WhatsApp मा जवाफ: समय, मेनु, टेबल बुकिङ र अर्डर। नेपाली क्याफेका लागि तयार। निःशुल्क डेमो बुक गर्नुहोस्।",
+  "h1": "भिडभाडमा पनि हरेक क्याफे ग्राहकलाई जवाफ दिनुहोस्",
+  "line": "समय, मेनु र बुकिङका प्रश्नको तुरुन्तै जवाफ दिने WhatsApp सहायक।",
+  "btn": "निःशुल्क डेमो बुक गर्नुहोस्",
+  "who": "नमुना क्याफे",
+  "note": "* नमुना कुराकानी, वास्तविक ग्राहक होइन।",
+  "chat": [
+   [
+    "in",
+    "Aaja kati baje samma khulchha?"
+   ],
+   [
+    "bot",
+    "नमस्ते! आज बेलुका ८ बजेसम्म खुला छौं। केही अर्डर गर्न चाहनुहुन्छ?"
+   ],
+   [
+    "in",
+    "2 plate buff momo, delivery huncha?"
+   ],
+   [
+    "bot",
+    "हुन्छ। कृपया आफ्नो लोकेसन पठाउनुहोस्, हामी डेलिभरीको समय पुष्टि गर्छौं।"
+   ]
+  ],
+  "questions": [
+   "तपाईंका ग्राहकले पहिले नै सोध्ने कुरा",
+   "यिनै प्रश्नको जवाफ हामी पहिला तयार गर्छौं। जवाफ तपाईंले दिएको र स्वीकृत गरेको जानकारीबाट आउँछ।",
+   [
+    [
+     "आज कति बजे खुल्ने र बन्द हुने?",
+     "तपाईंले थपेका बिदासहित तपाईंकै समयबाट जवाफ दिन्छ।"
+    ],
+    [
+     "मेनु र मूल्य हेर्न पाइन्छ?",
+     "तपाईंले तोकेको मूल्यसहित मेनु पठाउँछ।"
+    ],
+    [
+     "बेलुका ७ बजे ४ जनाको टेबल छ?",
+     "विवरण लिएर तपाईंलाई पुष्टि गर्न बुकिङ पठाउँछ।"
+    ],
+    [
+     "डेलिभरी वा टेकअवे हुन्छ?",
+     "तपाईंका आफ्नै नियमबाट जवाफ दिन्छ, नभए कुराकानी तपाईंलाई सुम्पन्छ।"
+    ],
+    [
+     "जन्मदिनका लागि बुक गर्न मिल्छ?",
+     "मिति, समूहको संख्या र टिप्पणी लिएर तपाईंलाई पुष्टि गर्न पठाउँछ।"
+    ],
+    [
+     "ठ्याक्कै कहाँ हो?",
+     "तपाईंको ठेगाना र नजिकको चिनारी स्थान पठाउँछ।"
+    ]
+   ]
+  ],
+  "build": [
+   "हामी के तयार गर्छौं: क्याफे",
+   "एउटा मात्र रोज्नुहोस् वा सबै। हरेक कुरा तपाईंको व्यवसाय चल्ने तरिका अनुसार बनाइन्छ।",
+   [
+    [
+     "WhatsApp अटो-जवाफ",
+     "समय, मेनु, मूल्य र ठेगानाबारे तुरुन्तै जवाफ।"
+    ],
+    [
+     "टेबल बुकिङ",
+     "च्याटमै बुकिङ अनुरोध, आउनुअघि सम्झाउने सन्देशसहित।"
+    ],
+    [
+     "Instagram र Facebook इनबक्स",
+     "क्याफेका धेरै ग्राहक मेसेज गर्ने ठाउँमा पनि उस्तै छिटो जवाफ।"
+    ],
+    [
+     "रिभ्यु अनुरोध",
+     "खुसी ग्राहकलाई Google रिभ्यु लेख्न भनिन्छ।"
+    ],
+    [
+     "दैनिक सारांश",
+     "बन्द गर्ने बेला बुकिङ र खुला च्याट तपाईंलाई आउँछ।"
+    ]
+   ]
+  ],
+  "how": [
+   "हामी कसरी सँगै काम गर्छौं",
+   "पहिलो कुराकानीदेखि सुरु गर्नेसम्म, सुरुमै स्पष्ट समयतालिकासहित।",
+   [
+    [
+     "निःशुल्क कुराकानी",
+     "तपाईंको व्यवसाय कसरी चल्छ र कुन कामले धेरै समय खान्छ भन्नुहोस्।"
+    ],
+    [
+     "हामी बनाउँछौं",
+     "तपाईंको मेनु, मूल्य र बोल्ने तरिका अनुसार नेपाली र अंग्रेजीमा सहायक तयार गर्छौं।"
+    ],
+    [
+     "तपाईं जाँच्नुहुन्छ",
+     "आफैँ प्रयोग गरेर हेर्नुहोस्। तपाईंजस्तै नलागुन्जेल हामी मिलाउँछौं।"
+    ],
+    [
+     "सुरु गर्छौं",
+     "तपाईंका कर्मचारीलाई चलाउन सिकाउँछौं र आवश्यक परे नजिकै रहन्छौं।"
+    ]
+   ]
+  ],
+  "promises": [
+   "हाम्रा वचन",
+   "",
+   [
+    [
+     "हरेक जवाफ तपाईं स्वीकृत गर्नुहुन्छ",
+     "सहायकले तपाईंले स्वीकृत गरेको कुराबाट मात्र जवाफ दिन्छ। निश्चित नभएको कुरा तपाईंकहाँ आउँछ।"
+    ],
+    [
+     "वास्तविक व्यक्तिले जुनसुकै बेला लिन सक्छ",
+     "ग्राहकलाई यो सहायक हो भनी बताउने कि नबताउने तपाईं नै निर्णय गर्नुहुन्छ।"
+    ],
+    [
+     "हरेक भुक्तानी तपाईं आफैँ पुष्टि गर्नुहुन्छ",
+     "सहायकले तपाईंको भुक्तानी विवरण पठाउँछ। यसले पैसा सार्दैन।"
+    ],
+    [
+     "तपाईंका ग्राहकको विवरण गोप्य रहन्छ",
+     "आवश्यक जानकारी मात्र लिन्छौं। बेच्दैनौं, ट्र्याकिङ कुकी पनि छैन।"
+    ]
+   ]
+  ],
+  "faq": [
+   "मालिकहरूले सोध्ने प्रश्न",
+   [
+    [
+     "के यसले टेबल बुकिङ सम्हाल्न सक्छ?",
+     "दिन, समय, समूहको संख्या र नाम लिएर तपाईंलाई पुष्टि गर्न बुकिङ पठाउँछ। तपाईंका टेबलमा नियन्त्रण तपाईंकै रहन्छ।"
+    ],
+    [
+     "के यो नेपालीमा चल्छ?",
+     "चल्छ। ग्राहकले जसरी लेख्छ, अंग्रेजी, नेपाली वा रोमन नेपालीमा जवाफ दिन्छ।"
+    ],
+    [
+     "म आफैँ जवाफ दिन चाहेँ भने?",
+     "आफ्नै WhatsApp बाट जुनसुकै बेला कुराकानी आफ्नो हातमा लिन सक्नुहुन्छ।"
+    ]
+   ]
+  ],
+  "start": [
+   "कुरा गरौँ",
+   "निःशुल्क डेमो बुक गर्नुहोस्। कुनै दबाब छैन, कुनै बाध्यता छैन। यसले तपाईंको व्यवसायमा के गर्न सक्छ हामी देखाउँछौं।"
+  ],
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "गृहपृष्ठ",
+      "item": "https://nexaflownp.com/ne/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "क्याफे",
+      "item": "https://nexaflownp.com/ne/for/cafes/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "ne",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "के यसले टेबल बुकिङ सम्हाल्न सक्छ?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "दिन, समय, समूहको संख्या र नाम लिएर तपाईंलाई पुष्टि गर्न बुकिङ पठाउँछ। तपाईंका टेबलमा नियन्त्रण तपाईंकै रहन्छ।"
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "के यो नेपालीमा चल्छ?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "चल्छ। ग्राहकले जसरी लेख्छ, अंग्रेजी, नेपाली वा रोमन नेपालीमा जवाफ दिन्छ।"
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "म आफैँ जवाफ दिन चाहेँ भने?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "आफ्नै WhatsApp बाट जुनसुकै बेला कुराकानी आफ्नो हातमा लिन सक्नुहुन्छ।"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "ne/restaurants": {
+  "title": "रेस्टुरेन्टका लागि WhatsApp अर्डर र बुकिङ | NEXAFLOW",
+  "desc": "कर्मचारीलाई अल्झाइराख्न नपर्ने गरी WhatsApp मा अर्डर र बुकिङ: मेनु, डेलिभरी, टेकअवे र पार्टी बुकिङ। नेपाली रेस्टुरेन्टका लागि तयार। निःशुल्क डेमो।",
+  "h1": "कर्मचारीलाई अल्झाइराख्नु नपर्ने गरी WhatsApp मा अर्डर र बुकिङ लिनुहोस्",
+  "line": "नियमित प्रश्न सम्हाल्ने र बाँकी तपाईंलाई पठाउने WhatsApp सहायक।",
+  "btn": "निःशुल्क डेमो बुक गर्नुहोस्",
+  "who": "नमुना रेस्टुरेन्ट",
+  "note": "* नमुना कुराकानी, वास्तविक ग्राहक होइन।",
+  "chat": [
+   [
+    "in",
+    "Momo ko menu pathaidinu na."
+   ],
+   [
+    "bot",
+    "नमस्ते! हाम्रो मःमःको मेनु: स्टिम, फ्राइड र झोल। कुन चाहनुहुन्छ?"
+   ],
+   [
+    "in",
+    "2 plate buff steam momo, delivery huncha?"
+   ],
+   [
+    "bot",
+    "हुन्छ। कृपया आफ्नो लोकेसन पठाउनुहोस्, हामी डेलिभरीको समय र जम्मा रकम पुष्टि गर्छौं।"
+   ]
+  ],
+  "questions": [
+   "तपाईंका ग्राहकले पहिले नै सोध्ने कुरा",
+   "यिनै प्रश्नको जवाफ हामी पहिला तयार गर्छौं। जवाफ तपाईंले दिएको र स्वीकृत गरेको जानकारीबाट आउँछ।",
+   [
+    [
+     "मेनु र मूल्य पठाइदिनुहोस्?",
+     "तपाईंले तोकेको मूल्यसहित मेनु पठाउँछ।"
+    ],
+    [
+     "मेरो ठाउँमा डेलिभरी हुन्छ, कति समय लाग्छ?",
+     "तपाईंका डेलिभरी नियमबाट जवाफ दिन्छ, नभए कुराकानी तपाईंलाई सुम्पन्छ।"
+    ],
+    [
+     "टेकअवे अर्डर गर्न मिल्छ?",
+     "परिकार र पिकअप समय एउटै स्पष्ट अर्डरमा लिन्छ।"
+    ],
+    [
+     "१५ जनाको पार्टी बुक गर्न मिल्छ?",
+     "मिति, समूहको संख्या र टिप्पणी लिएर तपाईंलाई पुष्टि गर्न पठाउँछ।"
+    ],
+    [
+     "eSewa वा Khalti लिनुहुन्छ?",
+     "तपाईंको भुक्तानी विवरण पठाउँछ। हरेक भुक्तानी तपाईं आफैँ पुष्टि गर्नुहुन्छ।"
+    ],
+    [
+     "बिदाका दिन खुला हुन्छ?",
+     "तपाईंले दिएको समय र बन्द हुने दिनबाट जवाफ दिन्छ।"
+    ]
+   ]
+  ],
+  "build": [
+   "हामी के तयार गर्छौं: रेस्टुरेन्ट",
+   "एउटा मात्र रोज्नुहोस् वा सबै। हरेक कुरा तपाईंको व्यवसाय चल्ने तरिका अनुसार बनाइन्छ।",
+   [
+    [
+     "WhatsApp अटो-जवाफ",
+     "मेनु, मूल्य, समय, डेलिभरी र ठेगानाबारे तुरुन्तै जवाफ।"
+    ],
+    [
+     "अर्डर लिने",
+     "परिकार, संख्या र डेलिभरी विवरण एउटै स्पष्ट अर्डरमा।"
+    ],
+    [
+     "टेबल र पार्टी बुकिङ",
+     "तपाईंले पुष्टि गर्न च्याटमै बुकिङ अनुरोध लिइन्छ।"
+    ],
+    [
+     "दैनिक सारांश",
+     "बन्द गर्ने बेला अर्डर, बुकिङ र खुला च्याट तपाईंलाई आउँछ।"
+    ],
+    [
+     "आफ्नै अनुकूल अटोमेसन",
+     "तपाईंको रेस्टुरेन्ट चल्ने तरिका अनुसार अरू दोहोरिने कामका लागि।"
+    ]
+   ]
+  ],
+  "how": [
+   "हामी कसरी सँगै काम गर्छौं",
+   "पहिलो कुराकानीदेखि सुरु गर्नेसम्म, सुरुमै स्पष्ट समयतालिकासहित।",
+   [
+    [
+     "निःशुल्क कुराकानी",
+     "तपाईंको व्यवसाय कसरी चल्छ र कुन कामले धेरै समय खान्छ भन्नुहोस्।"
+    ],
+    [
+     "हामी बनाउँछौं",
+     "तपाईंको मेनु, मूल्य र बोल्ने तरिका अनुसार नेपाली र अंग्रेजीमा सहायक तयार गर्छौं।"
+    ],
+    [
+     "तपाईं जाँच्नुहुन्छ",
+     "आफैँ प्रयोग गरेर हेर्नुहोस्। तपाईंजस्तै नलागुन्जेल हामी मिलाउँछौं।"
+    ],
+    [
+     "सुरु गर्छौं",
+     "तपाईंका कर्मचारीलाई चलाउन सिकाउँछौं र आवश्यक परे नजिकै रहन्छौं।"
+    ]
+   ]
+  ],
+  "promises": [
+   "हाम्रा वचन",
+   "",
+   [
+    [
+     "हरेक जवाफ तपाईं स्वीकृत गर्नुहुन्छ",
+     "सहायकले तपाईंले स्वीकृत गरेको कुराबाट मात्र जवाफ दिन्छ। निश्चित नभएको कुरा तपाईंकहाँ आउँछ।"
+    ],
+    [
+     "वास्तविक व्यक्तिले जुनसुकै बेला लिन सक्छ",
+     "ग्राहकलाई यो सहायक हो भनी बताउने कि नबताउने तपाईं नै निर्णय गर्नुहुन्छ।"
+    ],
+    [
+     "हरेक भुक्तानी तपाईं आफैँ पुष्टि गर्नुहुन्छ",
+     "सहायकले तपाईंको भुक्तानी विवरण पठाउँछ। यसले पैसा सार्दैन।"
+    ],
+    [
+     "तपाईंका ग्राहकको विवरण गोप्य रहन्छ",
+     "आवश्यक जानकारी मात्र लिन्छौं। बेच्दैनौं, ट्र्याकिङ कुकी पनि छैन।"
+    ]
+   ]
+  ],
+  "faq": [
+   "मालिकहरूले सोध्ने प्रश्न",
+   [
+    [
+     "के यसले डेलिभरी अर्डर लिन सक्छ?",
+     "सक्छ। परिकार, संख्या र लोकेसन लिएर अर्डर तपाईंलाई पठाउँछ। जम्मा रकम र डेलिभरीको समय तपाईं पुष्टि गर्नुहुन्छ।"
+    ],
+    [
+     "के यसले मेरा कर्मचारीलाई बदल्छ?",
+     "बदल्दैन। नियमित प्रश्न यसले सम्हाल्छ ताकि कर्मचारीले पाहुनामा ध्यान दिन सकून्। जुनसुकै कुराकानी वास्तविक व्यक्तिले लिन सक्छ।"
+    ],
+    [
+     "मेनु परिवर्तन भयो भने?",
+     "परिवर्तन हामीलाई पठाउनुहोस् वा के अद्यावधिक गर्ने भन्नुहोस्। सहायकले तपाईंले स्वीकृत गरेको जानकारीबाट मात्र जवाफ दिन्छ।"
+    ]
+   ]
+  ],
+  "start": [
+   "कुरा गरौँ",
+   "निःशुल्क डेमो बुक गर्नुहोस्। कुनै दबाब छैन, कुनै बाध्यता छैन। यसले तपाईंको व्यवसायमा के गर्न सक्छ हामी देखाउँछौं।"
+  ],
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "गृहपृष्ठ",
+      "item": "https://nexaflownp.com/ne/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "रेस्टुरेन्ट",
+      "item": "https://nexaflownp.com/ne/for/restaurants/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "ne",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "के यसले डेलिभरी अर्डर लिन सक्छ?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "सक्छ। परिकार, संख्या र लोकेसन लिएर अर्डर तपाईंलाई पठाउँछ। जम्मा रकम र डेलिभरीको समय तपाईं पुष्टि गर्नुहुन्छ।"
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "के यसले मेरा कर्मचारीलाई बदल्छ?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "बदल्दैन। नियमित प्रश्न यसले सम्हाल्छ ताकि कर्मचारीले पाहुनामा ध्यान दिन सकून्। जुनसुकै कुराकानी वास्तविक व्यक्तिले लिन सक्छ।"
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "मेनु परिवर्तन भयो भने?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "परिवर्तन हामीलाई पठाउनुहोस् वा के अद्यावधिक गर्ने भन्नुहोस्। सहायकले तपाईंले स्वीकृत गरेको जानकारीबाट मात्र जवाफ दिन्छ।"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "ne/hotels": {
+  "title": "होटल र गेस्ट हाउसका लागि WhatsApp अटो-जवाफ | NEXAFLOW",
+  "desc": "कोठा, दर र बुकिङका प्रश्नको दिनरात WhatsApp मा जवाफ: उपलब्धता, एयरपोर्ट पिकअप र चेक-इन। नेपाली होटल, गेस्ट हाउस र होमस्टेका लागि।",
+  "h1": "कोठा र बुकिङका प्रश्नको दिनरात जवाफ दिनुहोस्",
+  "line": "पाहुनालाई तुरुन्तै जवाफ दिने र बुकिङ फ्रन्ट डेस्कमा पठाउने WhatsApp सहायक।",
+  "btn": "निःशुल्क डेमो बुक गर्नुहोस्",
+  "who": "नमुना गेस्ट हाउस",
+  "note": "* नमुना कुराकानी, वास्तविक ग्राहक होइन।",
+  "chat": [
+   [
+    "in",
+    "Do you have a double room for 3 nights from Friday?"
+   ],
+   [
+    "bot",
+    "म हेरिदिन्छु। कृपया तपाईंको नाम र कति जना हुनुहुन्छ भन्नुहोस्।"
+   ],
+   [
+    "in",
+    "Anna, 2 guests. Airport pickup possible?"
+   ],
+   [
+    "bot",
+    "हुन्छ, पिकअप मिलाउन सकिन्छ। तपाईंको अनुरोध फ्रन्ट डेस्कलाई पठाएको छु, उहाँहरूले छिट्टै पुष्टि गर्नुहुन्छ।"
+   ]
+  ],
+  "questions": [
+   "तपाईंका ग्राहकले पहिले नै सोध्ने कुरा",
+   "यिनै प्रश्नको जवाफ हामी पहिला तयार गर्छौं। जवाफ तपाईंले दिएको र स्वीकृत गरेको जानकारीबाट आउँछ।",
+   [
+    [
+     "यी मितिमा कोठा खाली छ?",
+     "मिति र अतिथि संख्या लिएर अनुरोध फ्रन्ट डेस्कलाई पुष्टि गर्न पठाउँछ।"
+    ],
+    [
+     "दर कति हो?",
+     "तपाईंले स्वीकृत गरेको दर पठाउँछ, नभए कुराकानी तपाईंलाई सुम्पन्छ।"
+    ],
+    [
+     "एयरपोर्ट पिकअप मिलाइदिन सक्नुहुन्छ?",
+     "उडानको विवरण लिएर फ्रन्ट डेस्कलाई पुष्टि गर्न भन्छ।"
+    ],
+    [
+     "चेक-इन र चेक-आउट कति बजे हो?",
+     "तपाईंले दिएको समयबाट जवाफ दिन्छ।"
+    ],
+    [
+     "ठमेलबाट तपाईंकहाँ कसरी आउने?",
+     "तपाईंको ठेगाना, नक्साको लिंक र नजिकको चिनारी स्थान पठाउँछ।"
+    ],
+    [
+     "बिहानको खाना समावेश छ?",
+     "तपाईंकै कोठा र खानाको विवरणबाट जवाफ दिन्छ।"
+    ]
+   ]
+  ],
+  "build": [
+   "हामी के तयार गर्छौं: होटल वा गेस्ट हाउस",
+   "एउटा मात्र रोज्नुहोस् वा सबै। हरेक कुरा तपाईंको व्यवसाय चल्ने तरिका अनुसार बनाइन्छ।",
+   [
+    [
+     "WhatsApp अटो-जवाफ",
+     "कोठा, दर, चेक-इन, बाटो र सुविधाबारे तुरुन्तै जवाफ।"
+    ],
+    [
+     "बुकिङ अनुरोध",
+     "तपाईंको फ्रन्ट डेस्कले पुष्टि गर्न मिति, अतिथि र टिप्पणी जम्मा गरिन्छ।"
+    ],
+    [
+     "Instagram र Facebook इनबक्स",
+     "धेरै यात्रुले लेख्ने ठाउँमा पनि उस्तै छिटो जवाफ।"
+    ],
+    [
+     "रिभ्यु अनुरोध",
+     "खुसी अतिथिलाई Google रिभ्यु लेख्न भनिन्छ।"
+    ],
+    [
+     "दैनिक सारांश",
+     "नयाँ अनुरोध र खुला च्याट हरेक दिन तपाईंलाई आउँछ।"
+    ]
+   ]
+  ],
+  "how": [
+   "हामी कसरी सँगै काम गर्छौं",
+   "पहिलो कुराकानीदेखि सुरु गर्नेसम्म, सुरुमै स्पष्ट समयतालिकासहित।",
+   [
+    [
+     "निःशुल्क कुराकानी",
+     "तपाईंको व्यवसाय कसरी चल्छ र कुन कामले धेरै समय खान्छ भन्नुहोस्।"
+    ],
+    [
+     "हामी बनाउँछौं",
+     "तपाईंको मेनु, मूल्य र बोल्ने तरिका अनुसार नेपाली र अंग्रेजीमा सहायक तयार गर्छौं।"
+    ],
+    [
+     "तपाईं जाँच्नुहुन्छ",
+     "आफैँ प्रयोग गरेर हेर्नुहोस्। तपाईंजस्तै नलागुन्जेल हामी मिलाउँछौं।"
+    ],
+    [
+     "सुरु गर्छौं",
+     "तपाईंका कर्मचारीलाई चलाउन सिकाउँछौं र आवश्यक परे नजिकै रहन्छौं।"
+    ]
+   ]
+  ],
+  "promises": [
+   "हाम्रा वचन",
+   "",
+   [
+    [
+     "हरेक जवाफ तपाईं स्वीकृत गर्नुहुन्छ",
+     "सहायकले तपाईंले स्वीकृत गरेको कुराबाट मात्र जवाफ दिन्छ। निश्चित नभएको कुरा तपाईंकहाँ आउँछ।"
+    ],
+    [
+     "वास्तविक व्यक्तिले जुनसुकै बेला लिन सक्छ",
+     "ग्राहकलाई यो सहायक हो भनी बताउने कि नबताउने तपाईं नै निर्णय गर्नुहुन्छ।"
+    ],
+    [
+     "हरेक भुक्तानी तपाईं आफैँ पुष्टि गर्नुहुन्छ",
+     "सहायकले तपाईंको भुक्तानी विवरण पठाउँछ। यसले पैसा सार्दैन।"
+    ],
+    [
+     "तपाईंका ग्राहकको विवरण गोप्य रहन्छ",
+     "आवश्यक जानकारी मात्र लिन्छौं। बेच्दैनौं, ट्र्याकिङ कुकी पनि छैन।"
+    ]
+   ]
+  ],
+  "faq": [
+   "मालिकहरूले सोध्ने प्रश्न",
+   [
+    [
+     "के यसले आफैँ बुकिङ पुष्टि गर्छ?",
+     "गर्दैन। विवरण लिएर अनुरोध तपाईंको फ्रन्ट डेस्कलाई पुष्टि गर्न पठाउँछ। कुन कोठा खाली छ र कति मूल्यमा भन्ने निर्णय तपाईंको हो।"
+    ],
+    [
+     "के यसले अन्य भाषामा जवाफ दिन सक्छ?",
+     "अंग्रेजी, नेपाली र रोमन नेपालीमा चल्छ। अंग्रेजीमा लेख्ने यात्रुले अंग्रेजीमै जवाफ पाउँछन्।"
+    ],
+    [
+     "कर्मचारीले कुराकानी आफ्नो हातमा लिन सक्छन्?",
+     "सक्छन्। आफ्नै WhatsApp बाट जुनसुकै बेला वास्तविक व्यक्तिले कुराकानी लिन सक्छ।"
+    ]
+   ]
+  ],
+  "start": [
+   "कुरा गरौँ",
+   "निःशुल्क डेमो बुक गर्नुहोस्। कुनै दबाब छैन, कुनै बाध्यता छैन। यसले तपाईंको व्यवसायमा के गर्न सक्छ हामी देखाउँछौं।"
+  ],
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "गृहपृष्ठ",
+      "item": "https://nexaflownp.com/ne/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "होटल र गेस्ट हाउस",
+      "item": "https://nexaflownp.com/ne/for/hotels/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "ne",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "के यसले आफैँ बुकिङ पुष्टि गर्छ?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "गर्दैन। विवरण लिएर अनुरोध तपाईंको फ्रन्ट डेस्कलाई पुष्टि गर्न पठाउँछ। कुन कोठा खाली छ र कति मूल्यमा भन्ने निर्णय तपाईंको हो।"
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "के यसले अन्य भाषामा जवाफ दिन सक्छ?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "अंग्रेजी, नेपाली र रोमन नेपालीमा चल्छ। अंग्रेजीमा लेख्ने यात्रुले अंग्रेजीमै जवाफ पाउँछन्।"
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "कर्मचारीले कुराकानी आफ्नो हातमा लिन सक्छन्?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "सक्छन्। आफ्नै WhatsApp बाट जुनसुकै बेला वास्तविक व्यक्तिले कुराकानी लिन सक्छ।"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,5 +1,5 @@
 "use strict";
-/* NEXAFLOW. Readable source; build.py writes the minified /site.js. Edit the block below when details change. */
+/* Nexaflow. Readable source; build.py writes the minified /site.js. Edit the block below when details change. */
 const CONFIG = {
   email: ["nexaflownp", "gmail.com"].join("@"), // joined at run time so simple scrapers do not pick it up
   // The publishable key can only ADD a booking, never read one. A database trigger then emails each booking to the inbox.
@@ -9,30 +9,24 @@ const CONFIG = {
 const LOADED = Date.now();
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-/* email links and year */
-$$("[data-email]").forEach((a) => { a.textContent = CONFIG.email; a.href = "mailto:" + CONFIG.email; });
-$$("[data-year]").forEach((e) => { e.textContent = new Date().getFullYear(); });
+/* email: data-mail holds the service name; the link opens a ready-made message */
+const TEXT = $("#booking-text") ? JSON.parse($("#booking-text").textContent) : null;
+const mail = (a) => { const s = a.dataset.mail; a.href = "mailto:" + CONFIG.email + (s ? "?subject=" + encodeURIComponent(TEXT ? TEXT.subject.replace("{service}", () => s) : s + " | Nexaflow") : ""); };
+$$("[data-mail]").forEach(mail);
+$$("[data-email-text]").forEach((e) => { e.textContent = CONFIG.email; });
 
 /* phone menu */
-const menu = $(".nx-menu"), links = $(".nx-links");
+const menu = $("#mobile-menu-btn"), links = $("#nav-links");
 if (menu) {
-  const set = (o) => { links.classList.toggle("is-open", o); menu.setAttribute("aria-expanded", o); };
-  menu.addEventListener("click", () => set(!links.classList.contains("is-open")));
+  const set = (o) => { links.classList.toggle("open", o); menu.setAttribute("aria-expanded", o); };
+  menu.addEventListener("click", () => set(!links.classList.contains("open")));
   links.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
-  addEventListener("keydown", (e) => { if (e.key === "Escape" && links.classList.contains("is-open")) { set(false); menu.focus(); } });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && links.classList.contains("open")) { set(false); menu.focus(); } });
 }
 
-/* the 3D piece plays only while it is on screen, and stays still for people who ask for less motion */
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const ice = $("video.ice");
-if (ice && !still) {
-  let seen = false;
-  const run = () => { seen && !document.hidden ? ice.play().catch(() => {}) : ice.pause(); };
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(ice);
-  // a browser may refuse the first start (background tab, battery saver): try again when the page is shown, scrolled or touched
-  document.addEventListener("visibilitychange", run);
-  ["pointerdown", "scroll"].forEach((t) => addEventListener(t, run, { once: true, passive: true }));
-}
+/* the 3D piece loads after the page is ready, so it never delays the text */
+const stage = $("[data-sculpture]");
+if (stage) (window.requestIdleCallback || setTimeout)(() => import(stage.dataset.src).then((m) => m.default(stage, stage.dataset.sculpture)).catch(() => {}));
 
 /* circuit line through the AI steps, drawn from the real position of each number */
 const flow = $(".flow");
@@ -57,9 +51,15 @@ if (flow) {
 /* booking form */
 const form = $("#booking");
 if (form) {
-  const T = JSON.parse($("#booking-text").textContent), f = form.elements, state = $(".state", form), btn = $("button", form), label = btn.textContent;
+  const T = TEXT, f = form.elements, state = $(".state", form), btn = $("button", form), label = btn.textContent;
   const wanted = new URLSearchParams(location.search).get("service");
   if (wanted) { const o = $$("option", f.service).find((x) => x.dataset.key === wanted); if (o) o.selected = true; }
+  // the email and WhatsApp cards carry the chosen service
+  const sync = () => {
+    $$(".booking-channels [data-mail]").forEach((a) => { a.dataset.mail = f.service.value; mail(a); });
+    $$(".booking-channels [data-whatsapp]").forEach((a) => { a.href = `https://wa.me/${a.dataset.number}?text=${encodeURIComponent(T.subject.replace("{service}", () => f.service.value))}`; });
+  };
+  f.service.addEventListener("change", sync); sync();
   const now = new Date(); f.day.min = new Date(now - now.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 
   const isContact = (v) => /^\S+@\S+\.\S{2,}$/.test(v) || (/^[\d\s()+-]+$/.test(v) && v.replace(/\D/g, "").length >= 7 && v.replace(/\D/g, "").length <= 15);
@@ -87,7 +87,7 @@ if (form) {
       ok = r.ok;
     } catch (_) {}
     btn.disabled = false; btn.textContent = label;
-    if (ok) { form.reset(); thanks(); return; }
+    if (ok) { form.reset(); sync(); thanks(); return; }
     const a = document.createElement("a"); a.textContent = CONFIG.email;
     a.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Booking: " + f.service.value)}&body=${encodeURIComponent(name + "\n" + note)}`;
     state.dataset.kind = "bad"; state.append(T.bad + " ", a);

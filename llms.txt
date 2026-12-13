@@ -1,6 +1,6 @@
-# NEXAFLOW
+# Nexaflow
 
-> NEXAFLOW is an IT company based in Bhaktapur, Nepal. It builds software, websites and AI for growing businesses, and guides them through technology decisions in plain words. Run by Rejin Karki (owner) and Nimesh Pokherel (co-founder). Works in English and Nepali.
+> Nexaflow is a software, web, SaaS and AI engineering studio based in Bhaktapur, Nepal. It builds software, websites and AI for growing businesses, and guides them through technology decisions in plain words. Run by Rejin Karki (owner) and Nimesh Pokherel (co-founder). Works in English and Nepali.
 
 ## Main pages
 - [Home](https://nexaflownp.com/): featured services, live work, about and the booking form
@@ -19,5 +19,5 @@
 - AI visibility: helping ChatGPT, Gemini and Google describe a business correctly
 
 ## Facts
-- The price is given in writing after a free call.
-- Book a free call: https://nexaflownp.com/#contact
+- The price is given in writing before work starts.
+- Book a consultation: https://nexaflownp.com/#contact
