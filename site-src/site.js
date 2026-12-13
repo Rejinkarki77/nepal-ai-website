@@ -25,7 +25,14 @@ if (menu) {
 /* the 3D piece plays only while it is on screen, and stays still for people who ask for less motion */
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const ice = $("video.ice");
-if (ice && !still) new IntersectionObserver(([e]) => { e.isIntersecting ? ice.play().catch(() => {}) : ice.pause(); }).observe(ice);
+if (ice && !still) {
+  let seen = false;
+  const run = () => { seen && !document.hidden ? ice.play().catch(() => {}) : ice.pause(); };
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(ice);
+  // a browser may refuse the first start (background tab, battery saver): try again when the page is shown, scrolled or touched
+  document.addEventListener("visibilitychange", run);
+  ["pointerdown", "scroll"].forEach((t) => addEventListener(t, run, { once: true, passive: true }));
+}
 
 /* circuit line through the AI steps, drawn from the real position of each number */
 const flow = $(".flow");
