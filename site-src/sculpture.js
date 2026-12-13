@@ -2,11 +2,11 @@
    It stops when it is off screen or the tab is hidden, and stays still for people who ask for less motion. */
 import {
   AmbientLight, BoxGeometry, BufferGeometry, DirectionalLight, EdgesGeometry, Group, IcosahedronGeometry, Line, LineBasicMaterial, LineSegments,
-  Mesh, MeshPhysicalMaterial, OctahedronGeometry, PerspectiveCamera, PointLight, Scene, Vector3, WebGLRenderer
+  Mesh, MeshStandardMaterial, OctahedronGeometry, PerspectiveCamera, PointLight, Scene, Vector3, WebGLRenderer
 } from "three";
 
 const line = (color, opacity) => new LineBasicMaterial({ color, transparent: true, opacity });
-const glass = (emissiveIntensity, roughness) => new MeshPhysicalMaterial({ color: 0xffffff, emissive: 0xeff6ff, emissiveIntensity, roughness, metalness: 0.08, clearcoat: 1, clearcoatRoughness: 0.12, transparent: true, opacity: 0.92, flatShading: true });
+const glass = (emissiveIntensity, roughness) => new MeshStandardMaterial({ color: 0xffffff, emissive: 0xeff6ff, emissiveIntensity, roughness, metalness: 0.08, transparent: true, opacity: 0.92, flatShading: true });
 const edges = (geometry, color, opacity) => new LineSegments(new EdgesGeometry(geometry), line(color, opacity));
 function ring(radius, segments, color, opacity) {
   const points = Array.from({ length: segments + 1 }, (_, i) => { const a = (i / segments) * Math.PI * 2; return new Vector3(Math.cos(a) * radius, 0, Math.sin(a) * radius); });
