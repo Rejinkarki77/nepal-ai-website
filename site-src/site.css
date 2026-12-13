@@ -138,7 +138,7 @@ textarea { min-height: 92px; resize: vertical; display: block; }
 [aria-invalid="true"] { border-color: #FF7B6B; }
 form .btn { justify-self: start; } form .btn:disabled { opacity: .7; cursor: progress; }
 .err { color: #FFAFA3; font-size: 14px; } .err:not(:empty) { margin-top: 6px; }
-.state:empty { display: none; } .state { padding: 14px 16px; border: 1px solid var(--line-ink); border-left: 3px solid var(--coral); border-radius: 3px; background: #181716; } .state a { color: var(--coral); text-decoration: underline; }
+.state:empty { display: none; } .state { padding: 14px 16px; border: 1px solid var(--coral); border-radius: 3px; background: #181716; } .state a { color: var(--coral); text-decoration: underline; }
 .hp { position: absolute; left: -9999px; }
 
 /* ---------- service table ---------- */
