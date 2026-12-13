@@ -96,7 +96,7 @@ h3 { font-weight: 500 !important; letter-spacing: 0 !important; }
 
 
 /* ================= trust redesign: warm paper, ink, deep green, WhatsApp-real chats ================= */
-:root:lang(en) { --font-display: "Bricolage Grotesque", "Wix Madefor Display", system-ui, sans-serif; }
+:root:lang(en) { --font-display: "Wix Madefor Display", system-ui, sans-serif; }
 h1, h2, h3 { text-wrap: balance; }
 h1 { font-weight: 500 !important; letter-spacing: -0.015em !important; line-height: 1.08 !important; }
 h2 { font-weight: 500 !important; letter-spacing: -0.01em !important; }
@@ -188,3 +188,16 @@ html, body { max-width: 100%; overflow-x: hidden; overscroll-behavior-x: none; t
 :root:lang(ne) small, :root:lang(ne) .note, :root:lang(ne) .phone small { font-size: max(13px, 0.8125rem); line-height: 1.55; }
 :root:lang(ne) .phone .bubble, :root:lang(ne) .phone__who span { line-height: 1.55; }
 :root:lang(ne) em, :root:lang(ne) i { font-style: normal; } /* Devanagari has no italic; the browser would slant it artificially */
+
+/* Industry pages in the ice-blue palette: flat page colour, same headline weight and button shape as the rest of the site */
+body::before, body::after { display: none !important; }
+body { background: var(--color-paper) !important; }
+.hero h1 { font-weight: 700 !important; }
+.btn { border-radius: 14px !important; font-weight: 600 !important; }
+.hero__scrim { display: none !important; }
+.section .container > h2, .section h2 { font-weight: 700 !important; }
+.section .container > h2 + .lead, .split__head h2 + .lead { margin-top: 14px !important; color: var(--color-ink-2); }
+.section .container > h2 + ul, .section .container > h2 + details, .section .container > .lead + ul, .section .container > .lead + .hero__actions { margin-top: 36px !important; }
+#faq details { max-width: 760px; padding: 0 !important; border-bottom: 1px solid var(--color-rule); border-radius: 0 !important; }
+#faq summary { padding: 16px 0; font-size: 18px; cursor: pointer; }
+#faq details p { margin: 0; padding: 0 0 18px; color: var(--color-ink-2); }

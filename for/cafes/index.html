@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,11 +9,10 @@
 <link rel="canonical" href="https://nexaflownp.com/for/cafes/">
 <link rel="alternate" hreflang="en" href="https://nexaflownp.com/for/cafes/">
 <link rel="alternate" hreflang="ne" href="https://nexaflownp.com/ne/for/cafes/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; media-src 'self'; img-src 'self' data:; connect-src 'self' https://svjglbxmeodcfiodupvf.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#faf6ef">
-<meta name="color-scheme" content="dark light">
-<script src="/theme.js"></script>
+<meta name="theme-color" content="#080E19">
+<meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NEXAFLOW">
 <meta property="og:locale" content="en_US">
@@ -30,21 +29,23 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;500;600&family=Wix+Madefor+Text:wght@400;500;600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=20261213u">
-<link rel="stylesheet" href="/footer.css?v=20261213u">
-<link rel="stylesheet" href="/unslop.css?v=20261213u">
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&family=Wix+Madefor+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=34e3ea76">
+<link rel="stylesheet" href="/footer.css?v=34e3ea76">
+<link rel="stylesheet" href="/unslop.css?v=34e3ea76">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nexaflownp.com/"},{"@type":"ListItem","position":2,"name":"Cafes","item":"https://nexaflownp.com/for/cafes/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Can it handle table bookings?","acceptedAnswer":{"@type":"Answer","text":"It collects the day, time, group size and name, then sends you the booking to confirm. You stay in control of your tables."}},{"@type":"Question","name":"Will it work in Nepali?","acceptedAnswer":{"@type":"Answer","text":"Yes. It replies in English, Nepali or Romanized Nepali, matching how the customer writes."}},{"@type":"Question","name":"What if I want to reply myself?","acceptedAnswer":{"@type":"Answer","text":"You can take over any chat at any time from your own WhatsApp."}}]}</script>
+<link rel="stylesheet" href="/site.css?v=34e3ea76">
+<script src="/site.js?v=34e3ea76" defer></script>
 </head>
 <body>
 
-<header class="nav nav--simple">
-  <div class="container nav__row">
-    <a class="wordmark" href="/" aria-label="NEXAFLOW home"><img class="logo-full" src="/images/logo-n-full.webp?v=blue" alt="NEXAFLOW" width="241" height="40" decoding="async"><img class="logo-mark" src="/images/logo-n-mark.webp?v=blue" alt="" width="43" height="40" decoding="async"></a>
-    <a class="lang-link" href="/ne/for/cafes/" hreflang="ne" lang="ne">नेपाली</a>
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode"></button>
+<header class="nx-bar">
+  <div class="nx-wrap">
+    <a class="nx-logo" href="/"><img src="/images/logo-n-full.webp?v=blue" alt="NEXAFLOW" width="241" height="40"></a>
+    <nav class="nx-links" id="links" aria-label="Pages"><a href="/services/">Services</a><a href="/portfolio/">Work</a><a href="/about/">About</a><a href="/ne/for/cafes/" hreflang="ne" lang="ne">नेपाली</a></nav>
+    <a class="nx-btn nx-btn--bar" href="/#contact">Book</a>
+    <button class="nx-menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
   </div>
 </header>
 
@@ -55,14 +56,11 @@
   <div class="hero__scrim" aria-hidden="true"></div>
   <div class="container hero__grid">
     <div class="hero__copy">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Cafes</span></nav>
       <h1>Answer every cafe customer, even during the rush</h1>
-      <p class="lead">When the cafe is full, nobody has time to type. NEXAFLOW sets up a WhatsApp helper that answers hours, menu and booking questions at once and tells you what needs a person.</p>
+      <p class="lead">A WhatsApp helper that answers hours, menu and booking questions at once.</p>
       <div class="hero__actions">
-        <a class="btn" href="/#contact">Book a free demo</a>
-        <a class="link" href="#how">See how it works</a>
+        <a class="btn" href="/?service=ai#contact">Book a free demo</a>
       </div>
-      <p class="note portfolio__honest">We are a new company, so there are no client logos or reviews here yet. The chat is a sample, not a real customer.</p>
     </div>
     <div class="hero__phone"><div class="chat phone" role="img" aria-label="Sample WhatsApp conversation"><div class="phone__status" aria-hidden="true"><span>9:43</span><span>5G &nbsp;84%</span></div><div class="chat__head phone__head"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><div class="phone__av" aria-hidden="true">S</div><div class="phone__who"><strong>Sample cafe</strong><small>online</small></div></div><div class="chat__log">        <p class="bubble bubble--in">Aaja kati baje samma khulchha?</p>
         <p class="bubble bubble--bot"><small>AI assistant</small>Namaste! We are open until 8 PM today. Would you like to order something?</p>
@@ -119,21 +117,18 @@
     <h2>Let’s have a chat</h2>
     <p class="lead">Book a free demo. No pressure, no obligation. We will show you what this could do for your business.</p>
     <div class="hero__actions">
-      <a class="btn" href="/#contact">Book a free demo</a>
+      <a class="btn" href="/?service=ai#contact">Book a free demo</a>
       <a class="btn btn--quiet" href="/">Back to the home page</a>
     </div>
   </div>
 </section>
 </main>
-<footer class="ft">
-  <div class="container ft__grid ft__grid--3">
-    <div class="ft__brand">
-      <a class="wordmark ft__logo" href="/" aria-label="NEXAFLOW home"><img class="logo-full" src="/images/logo-n-full.webp?v=blue" alt="" width="241" height="40" loading="lazy" decoding="async"></a>
-      <p>AI replies on WhatsApp for Nepali businesses. Made in Nepal.</p>
-    </div>
-    <nav class="ft__col" aria-label="Who it is for"><h3>Who it is for</h3><a href="/for/bakeries/">Bakeries</a><a href="/for/cafes/">Cafes</a><a href="/for/restaurants/">Restaurants</a><a href="/for/hotels/">Hotels</a></nav>
-    <nav class="ft__col" aria-label="Company"><h3>Company</h3><a href="/about/">About</a><a href="/portfolio/">Portfolio</a><a href="/#contact">Connect with us</a><a href="/privacy/">Privacy policy</a></nav>
-    <div class="ft__bottom"><p>© NEXAFLOW. AI automation for Nepali businesses.</p></div>
+<footer class="nx-foot">
+  <div class="nx-wrap">
+    <div class="nx-brand"><a class="nx-logo" href="/"><img src="/images/logo-n-full.webp?v=blue" alt="NEXAFLOW" width="241" height="40" loading="lazy"></a><p>Software, websites and AI, made in Bhaktapur, Nepal.</p></div>
+    <nav aria-label="Pages"><a href="/services/">Services</a><a href="/portfolio/">Work</a><a href="/about/">About</a><a href="/#contact">Contact</a><a href="/privacy/">Privacy policy</a></nav>
+    <nav aria-label="AI automation for"><a href="/for/bakeries/">Bakeries</a><a href="/for/cafes/">Cafes</a><a href="/for/restaurants/">Restaurants</a><a href="/for/hotels/">Hotels</a></nav>
+    <small>&copy; <span data-year>2026</span> NEXAFLOW</small>
   </div>
 </footer>
 </body>

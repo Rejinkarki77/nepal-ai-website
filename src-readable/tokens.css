@@ -30,12 +30,12 @@
 /* ---------- dark mode: warm charcoal, chosen by the visitor with the sun/moon button ---------- */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-paper: oklch(17% 0.025 255); --color-paper-2: oklch(21% 0.028 255); --color-paper-3: oklch(26% 0.030 255);
-  --color-ink: oklch(95% 0.010 240); --color-ink-2: oklch(85% 0.014 240); --color-muted: oklch(72% 0.020 245);
-  --color-rule: oklch(33% 0.030 255); --color-light: oklch(100% 0 0); --color-shade: oklch(12% 0.020 255);
-  --color-accent: oklch(72% 0.130 245); --color-accent-ink: oklch(18% 0.03 255); --color-accent-hi: oklch(78% 0.120 240);
-  --color-accent-deep: oklch(66% 0.140 250); --color-accent-soft: oklch(30% 0.060 255); --color-focus: oklch(78% 0.120 240); --color-forest: oklch(24% 0.05 258);
-  --color-accent-2: oklch(74% 0.110 195); --color-dusk: oklch(80% 0.090 225);
+  --color-paper: #080E19; --color-paper-2: #101C2D; --color-paper-3: #172A40;
+  --color-ink: #F4F7FB; --color-ink-2: #A7B6C8; --color-muted: #A7B6C8;
+  --color-rule: #223850; --color-light: #FFFFFF; --color-shade: #080E19;
+  --color-accent: #70D6FF; --color-accent-ink: #080E19; --color-accent-hi: #B5EDFF;
+  --color-accent-deep: #38BDF8; --color-accent-soft: #172A40; --color-focus: #70D6FF; --color-forest: #172A40;
+  --color-accent-2: #B5EDFF; --color-dusk: #B5EDFF;
   --color-error: oklch(72% 0.15 27); --color-success: oklch(74% 0.170 150);
   --glass: oklch(21.5% 0.014 85 / 0.9);
   --glass-hi: inset 0 0 0 1px oklch(100% 0 0 / 0.08);

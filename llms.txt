@@ -1,22 +1,23 @@
 # NEXAFLOW
 
-> NEXAFLOW is a new Nepal company that sets up WhatsApp and AI automation for bakeries, cafes, restaurants, hotels and shops: instant replies to customer questions, order taking, bookings, review requests and daily reports, in English, Nepali and Romanized Nepali. A real person can take over any chat at any time. Based in Kathmandu, Nepal. Owner: Rejin Karki.
+> NEXAFLOW is an IT company based in Bhaktapur, Nepal. It builds software, websites and AI for growing businesses, and guides them through technology decisions in plain words. Run by Rejin Karki (owner) and Nimesh Pokherel (co-founder). Works in English and Nepali.
 
 ## Main pages
-- [Home (English)](https://nexaflownp.com/): what NEXAFLOW does, how it works, packages and FAQ
-- [Home (Nepali)](https://nexaflownp.com/ne/): the same in Nepali
-- [Portfolio](https://nexaflownp.com/portfolio/): what we build, sample chats, how we work
-- [Privacy policy](https://nexaflownp.com/privacy/): what the site collects and why
+- [Home](https://nexaflownp.com/): featured services, live work, about and the booking form
+- [Services](https://nexaflownp.com/services/): all six services and how we work
+- [Work](https://nexaflownp.com/portfolio/): two live websites
+- [About](https://nexaflownp.com/about/): the founders and what we promise
+- [Home in Nepali](https://nexaflownp.com/ne/)
+- [Privacy policy](https://nexaflownp.com/privacy/)
 
-## What we do
-- WhatsApp auto-replies for menu, hours, location and delivery questions
-- Order taking and table, room or appointment bookings
-- Instagram and Facebook inbox replies
-- Offers and festival messages to customers who agreed to receive them
-- Review and feedback requests, stock alerts and daily reports
-- Custom automation for other repeat jobs
+## Services
+- Software development: custom systems, web and mobile apps
+- Web development: company websites, landing pages, booking and order forms
+- AI automation: AI that answers customers, takes orders and bookings
+- SaaS products: subscription products from first version to launch
+- AI e-commerce: online stores with a shopping assistant
+- AI visibility: helping ChatGPT, Gemini and Google describe a business correctly
 
 ## Facts
-- Packages: Starter, Growth and Full automation. Prices are quoted after a short free call.
-- Languages: English, Nepali and Romanized Nepali.
-- Contact: use the form at https://nexaflownp.com/#contact
+- The price is given in writing after a free call.
+- Book a free call: https://nexaflownp.com/#contact
