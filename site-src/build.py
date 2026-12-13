@@ -181,7 +181,7 @@ for L in (EN, NE):
 <section class="nx-wrap"><div class="close"><h2>{L['close']}</h2><a class="nx-btn" href="{book_url(L)}">{L['book']}</a></div></section>''',
          O + 'services/', [ORG, {"@type": "ItemList", "name": "NEXAFLOW services", "itemListElement": items}], here='services/')
 
-    page(L, R + 'about/', L['ab_title'], L['ab_desc'], f'''{wrap(top(L, L['ab_h1'], L['ab_line']))}
+    page(L, R + 'about/', L['ab_title'], L['ab_desc'], f'''<section class="nx-wrap"><div class="about about--top"><h1>{L['about_h']}</h1><div><p class="lead">{L['about_p']}</p><a class="nx-btn" href="{book_url(L)}">{L['book']}</a></div></div></section>
 <section class="nx-wrap">{figures(L)}</section>
 <section class="nx-wrap"><div class="head"><h2>{L['people_h']}</h2></div><ul class="people">{''.join(f'<li><h3>{n}</h3><p>{r}</p></li>' for n, r in L['people'])}</ul></section>
 <section class="nx-wrap vows">{''.join(f'<div><h2>{h}</h2>{ticks(xs)}</div>' for h, xs in L['vows'])}</section>

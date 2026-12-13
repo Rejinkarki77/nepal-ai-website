@@ -40,7 +40,6 @@ EN = dict(
  steps=[('Talk', 'A free call about your business and what you need.'), ('Plan', 'You get the scope, the time and the price in writing.'), ('Build', 'You see it as it grows and tell us what to change.'), ('Care', 'We launch it, show you how to use it and stay close.')],
  close='Not sure which one you need? Ask us.',
  ab_title='About NEXAFLOW | IT Company in Bhaktapur, Nepal', ab_desc='NEXAFLOW is an IT company in Bhaktapur, Nepal, run by Rejin Karki and Nimesh Pokherel. We guide businesses through software, web and AI decisions.',
- ab_h1='A calm guide through a big decision.', ab_line='NEXAFLOW is an IT company in Bhaktapur, Nepal.',
  people_h='You work with the founders', people=[('Rejin Karki', 'Owner'), ('Nimesh Pokherel', 'Co-founder')],
  vows=[('What we promise', ['Plain words, not technical talk', 'The price in writing before we start', 'An honest no when something will not help you']), ('What we never do', ['Push a service you do not need', 'Promise results we cannot control', 'Share your information with others'])],
 )
@@ -82,7 +81,6 @@ NE = dict(
  steps=[('कुराकानी', 'तपाईंको व्यवसाय र आवश्यकताबारे निःशुल्क कुरा।'), ('योजना', 'काम, समय र मूल्य लिखित रूपमा पाउनुहुन्छ।'), ('निर्माण', 'बन्दै गर्दा हेर्नुहुन्छ र के बदल्ने भन्नुहुन्छ।'), ('हेरचाह', 'सुरु गर्छौँ, चलाउन सिकाउँछौँ र साथमै रहन्छौँ।')],
  close='कुन सेवा चाहिन्छ निश्चित छैन? हामीलाई सोध्नुहोस्।',
  ab_title='NEXAFLOW को बारेमा | भक्तपुर, नेपालको IT कम्पनी', ab_desc='NEXAFLOW भक्तपुर, नेपालको IT कम्पनी हो। Rejin Karki र Nimesh Pokherel ले सफ्टवेयर, वेब र AI का निर्णयमा व्यवसायलाई सघाउँछन्।',
- ab_h1='ठूलो निर्णयमा शान्त साथी।', ab_line='NEXAFLOW भक्तपुर, नेपालको IT कम्पनी हो।',
  people_h='तपाईं सिधै संस्थापकसँग काम गर्नुहुन्छ', people=[('Rejin Karki', 'मालिक'), ('Nimesh Pokherel', 'सह-संस्थापक')],
  vows=[('हाम्रा वाचा', ['प्राविधिक होइन, सरल भाषा', 'काम सुरु हुनुअघि लिखित मूल्य', 'काम नलाग्ने कुरामा इमानदार “हुँदैन”']), ('हामी कहिल्यै गर्दैनौँ', ['नचाहिने सेवा थोपर्दैनौँ', 'हाम्रो हातमा नभएको नतिजाको वाचा गर्दैनौँ', 'तपाईंको जानकारी अरूलाई दिँदैनौँ'])],
 )
