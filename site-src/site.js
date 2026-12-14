@@ -68,7 +68,7 @@ if (field) {
     draw();
   };
   const tick = (now) => { const step = Math.min((now - last) / 1000, 0.05); last = now; time += step; const e = 1 - Math.pow(0.95, step * 60); lean.x += (lean.tx - lean.x) * e; lean.y += (lean.ty - lean.y) * e; draw(); id = requestAnimationFrame(tick); };
-  const run = () => { cancelAnimationFrame(id); if (seen && !document.hidden && !matchMedia("(prefers-reduced-motion: reduce)").matches && !$(".hero.is-held")) { last = performance.now(); id = requestAnimationFrame(tick); } };
+  const run = () => { cancelAnimationFrame(id); if (seen && !document.hidden && !matchMedia("(prefers-reduced-motion: reduce)").matches && !$(".hero.is-held, .intro.on:not(.land)")) { last = performance.now(); id = requestAnimationFrame(tick); } };
   fit(); new ResizeObserver(fit).observe(field);
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(field);
   document.addEventListener("visibilitychange", run); addEventListener("hold", run);
@@ -98,7 +98,7 @@ if (show) {
   const events = ["pointerdown", "wheel", "keydown", "touchmove"], shut = () => { events.forEach((e) => removeEventListener(e, land)); intro.remove(); };
   let landed = false;
   async function land() {
-    if (landed) return; landed = true; intro.classList.add("land");
+    if (landed) return; landed = true; intro.classList.add("land"); dispatchEvent(new Event("hold")); // the wave waited under the film
     if (!film.videoWidth || !(await start(true))) { shut(); start(false); return; }
     const from = full(), zoom = (from[1][0] - from[0][0]) / Math.max(1, laptop()[1][0] - laptop()[0][0]), t0 = performance.now();
     const step = (now) => {
