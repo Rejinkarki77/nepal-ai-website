@@ -153,11 +153,12 @@ for L in (EN, NE):
     pic = lambda n, w, h, c='': f'<img{c} src="/media/hero/{n}.webp" width="{w}" height="{h}" alt="" decoding="async" fetchpriority="low">'
     chat = L['chat']
     show = f'''<div class="show" data-show aria-hidden="true"><div class="show__stage">
-<div class="lap"><div class="lap__lid">{pic('lid', 9720, 456)}</div>{pic('laptop', 900, 760, ' class="lap__open"')}<div class="lap__screen"><video class="clip" src="/media/hero/logo.mp4" width="640" height="400" muted playsinline disablepictureinpicture preload="none" tabindex="-1"></video><div class="sites">{pic('wave', 640, 780, ' class="site-a"')}{pic('atomy', 640, 1020, ' class="site-b"')}</div></div></div>
+<div class="lap"><div class="lap__lid">{pic('lid', 9720, 456)}</div>{pic('laptop', 900, 760, ' class="lap__open"')}<div class="lap__screen">{pic('logo', 800, 500, ' class="clip"')}<div class="sites">{pic('wave', 640, 780, ' class="site-a"')}{pic('atomy', 640, 1020, ' class="site-b"')}</div></div></div>
 <div class="tel">{pic('phone', 460, 860)}<div class="tel__screen"><p class="tel__top"><b>{chat[0]}</b><span>{chat[1]}</span></p>{''.join(f'<p class="say say--{i + 1}">{t}</p>' for i, t in enumerate(chat[2:]))}</div></div>
 {pic('bubble', 420, 420, ' class="pop pop--ask"')}{pic('badge', 360, 360, ' class="pop pop--done"')}
 </div></div>'''
-    hero = f'''<section class="hero ink">
+    intro = f'''<div class="intro" data-intro><div class="intro__dark"></div><div class="intro__box" aria-hidden="true"><video muted playsinline disablepictureinpicture preload="none" tabindex="-1" data-wide="/media/hero/film.mp4" data-small="/media/hero/film-s.mp4"></video></div><button class="intro__skip" type="button">{L['film_skip']}</button></div>'''
+    hero = f'''{intro}<section class="hero ink">
 <div class="field" data-field aria-hidden="true" lang="en"></div>
 {show}
 <div class="wrap"><div>{eyebrow(L['eyebrow'])}<h1>{L['h1']}</h1><p class="text">{L['line']}</p><div class="btns">{btn(R + 'services/', L['explore'])}{btn(book(L), L['talk_us'], 'line')}</div></div>

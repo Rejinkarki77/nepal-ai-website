@@ -81,9 +81,24 @@ em { color: var(--coral); font-family: var(--serif); font-size: 1.09em; font-sty
 .stamp { position: absolute; right: var(--pad); bottom: 30px; display: flex; gap: 34px; color: #D9AE9B; font-size: 11px; font-weight: 500; letter-spacing: .13em; line-height: 1; text-transform: uppercase; }
 .stamp span { padding: 7px 9px; margin: -7px -9px; border-radius: 3px; background: rgba(22, 22, 21, .82); white-space: pre; }
 
+/* the logo film: fills the whole screen first, then site.js shrinks the 1600 x 1000 box onto the laptop's screen.
+   If the script never takes over, the cover removes itself after 4 s. */
+.show.set { --w: 2.3s; }
+.intro { position: fixed; inset: 0; z-index: 60; overflow: hidden; animation: intro-off .3s 4s forwards; }
+.intro.on { animation: none; } .intro.land { pointer-events: none; }
+.intro__dark { position: absolute; inset: 0; background: #0D0D0D; }
+.intro__box { position: absolute; top: 0; left: 0; width: 1600px; height: 1000px; overflow: hidden; border-radius: 22px; background: #0D0D0D; transform-origin: 0 0; opacity: 0; }
+.intro__box video { position: absolute; top: 66px; left: -170px; width: 1920px; height: 868px; max-width: none; }
+.intro__skip { position: absolute; right: var(--pad); bottom: 24px; min-width: 64px; min-height: 44px; padding: 0 18px; border: 1px solid rgba(244, 241, 234, .35); border-radius: 4px; background: rgba(13, 13, 13, .6); color: #F4F1EA; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.land .intro__skip { opacity: 0; transition: opacity .2s; }
+@media (max-aspect-ratio: 7/5) { .intro__box video { -webkit-mask: linear-gradient(transparent, #000 16%, #000 84%, transparent); mask: linear-gradient(transparent, #000 16%, #000 84%, transparent); } } /* upright screens: the film melts into the dark above and below */
+@keyframes intro-off { to { visibility: hidden; opacity: 0; } }
+@media (scripting: none), (prefers-reduced-motion: reduce) { .intro { display: none; } }
+
 /* the scene in front of the wave. The plain rules below are the finished picture (also what people with reduced motion see);
    site.js scales the 920 x 760 stage and adds .go once the pictures are ready, which starts the story:
-   the laptop opens close up, the logo film plays on it once, it steps back for the phone, then one 16 s loop. */
+   the logo is on the laptop, the websites slide in, the phone arrives, then one 16 s loop. --w is the wait before the websites:
+   .set means the logo film is landing on the laptop, so it stands open already; without .set the lid opens first. */
 .show { position: absolute; z-index: -1; top: 50%; left: calc(50% - 14px); width: min(690px, 50% - 36px); aspect-ratio: 920 / 760; transform: translateY(-52%); pointer-events: none; opacity: 0; }
 .show.go { opacity: 1; }
 .show img { display: block; max-width: none; }
@@ -109,21 +124,21 @@ em { color: var(--coral); font-family: var(--serif); font-size: 1.09em; font-sty
 .hold path { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .hold__play, .is-held .hold__pause { display: none; } .is-held .hold__play { display: block; }
 @media (prefers-reduced-motion: no-preference) {
-  .lap { transform-origin: 0 60%; } .go .lap { animation: rise .7s var(--out) both, settle 1s 4.8s var(--glide) forwards; }
+  .go .lap { animation: lap .7s var(--out) both; }
   .go .lap__lid { animation: lid-on .95s step-end both; } .go .lap__lid img { animation: lid .9s steps(17) both; }
   .go .lap__open { animation: cut .95s step-end both; }
   .go .lap__screen { animation: fade .4s .95s ease-out both; }
-  .go .clip { animation: clip .8s 4.9s var(--glide) both; } .go .sites { animation: sites .8s 4.9s var(--glide) both; }
-  .go .tel { animation: tel .8s 5.1s var(--out) both; }
-  .go .site-a { animation: site-a 16s 5.5s var(--glide) infinite both; } .go .site-b { animation: site-b 16s 5.5s var(--glide) infinite both; }
-  .go .say { animation: 16s 5.5s var(--out) infinite both; }
+  .go .clip { animation: clip .8s var(--w) var(--glide) both; } .go .sites { animation: sites .8s var(--w) var(--glide) both; }
+  .go .tel { animation: tel .8s calc(var(--w) + .2s) var(--out) both; }
+  .go .site-a { animation: site-a 16s calc(var(--w) + .6s) var(--glide) infinite both; } .go .site-b { animation: site-b 16s calc(var(--w) + .6s) var(--glide) infinite both; }
+  .go .say { animation: 16s calc(var(--w) + .6s) var(--out) infinite both; }
   .go .say--1 { animation-name: say-1; } .go .say--2 { animation-name: say-2; } .go .say--3 { animation-name: say-3; } .go .say--4 { animation-name: say-4; }
-  .go .pop--ask { animation: ask 16s 5.5s var(--out) infinite both; } .go .pop--done { animation: done 16s 5.5s var(--out) infinite both; }
+  .go .pop--ask { animation: ask 16s calc(var(--w) + .6s) var(--out) infinite both; } .go .pop--done { animation: done 16s calc(var(--w) + .6s) var(--out) infinite both; }
+  .set .lap, .set .lap__lid, .set .lap__lid img, .set .lap__open, .set .lap__screen { animation: none; }
   .is-off .show *, .is-held .show * { animation-play-state: paused !important; }
 }
-.show { --out: cubic-bezier(.16, 1, .3, 1); --glide: cubic-bezier(.65, 0, .35, 1); }
-@keyframes rise { from { transform: translateY(50px); opacity: 0; } 20% { opacity: 1; } to { transform: scale(1.12); } }
-@keyframes settle { from { transform: scale(1.12); } to { transform: none; } }
+.show { --w: 2.4s; --out: cubic-bezier(.16, 1, .3, 1); --glide: cubic-bezier(.65, 0, .35, 1); }
+@keyframes lap { from { transform: translateY(50px); opacity: 0; } 20% { opacity: 1; } }
 @keyframes clip { to { transform: translateY(-400px); } }
 @keyframes sites { from { transform: translateY(400px); } }
 @keyframes tel { from { transform: translate(40px, 150px) scale(.82); opacity: 0; } 12% { opacity: 1; } }

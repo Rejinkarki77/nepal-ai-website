@@ -78,18 +78,49 @@ if (field) {
 /* the laptop and phone in the hero: CSS plays the story, this only fits it to the space, starts it when the pictures are ready and pauses it */
 const show = $("[data-show]");
 if (show) {
-  const hero = show.closest(".hero"), hold = $("[data-hold]"), clip = $(".clip", show), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let on = false; // the logo film follows the same pauses as the rest of the scene
-  const film = () => { if (!on || clip.ended) return; hero.matches(".is-off, .is-held") ? clip.pause() : clip.play().catch((e) => { if (e.name === "NotAllowedError") clip.poster = "/media/hero/logo.webp"; }); };
-  $(".lap__screen", show).addEventListener("animationstart", (e) => { if (e.target === e.currentTarget) { on = true; film(); } });
+  const hero = show.closest(".hero"), hold = $("[data-hold]"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   new ResizeObserver(() => show.style.setProperty("--s", show.clientWidth / 920)).observe(show);
-  new IntersectionObserver(([e]) => { hero.classList.toggle("is-off", !e.isIntersecting); film(); }).observe(show);
-  const ready = still ? null : new Promise((r) => { clip.addEventListener("canplaythrough", r, { once: true }); clip.addEventListener("error", r, { once: true }); setTimeout(r, 4000); clip.preload = "auto"; clip.load(); });
-  Promise.all([ready, ...$$("img", show).map((i) => i.decode())]).then(() => {
-    show.classList.add("go");
-    hold.hidden = still;
-  }, () => {}); // a picture that fails to load leaves the wave on its own
-  hold.addEventListener("click", () => { const held = hero.classList.toggle("is-held"); hold.setAttribute("aria-label", held ? hold.dataset.play : hold.dataset.pause); film(); dispatchEvent(new Event("hold")); });
+  new IntersectionObserver(([e]) => hero.classList.toggle("is-off", !e.isIntersecting)).observe(show);
+  hold.addEventListener("click", () => { const on = hero.classList.toggle("is-held"); hold.setAttribute("aria-label", on ? hold.dataset.play : hold.dataset.pause); dispatchEvent(new Event("hold")); });
+  const pictures = Promise.all($$("img", show).map((i) => i.decode())).then(() => true, () => false); // a picture that fails to load leaves the wave on its own
+  const start = async (landing) => { if (!(await pictures)) return false; show.classList.toggle("set", landing); show.classList.add("go"); hold.hidden = still; return true; };
+
+  /* the logo film fills the screen, then shrinks onto the laptop. Skipped when someone comes back from another page of this
+     site, opens the page part-way down, or asks for less motion, or when the page itself was slow to arrive. Any click, key, scroll or touch ends it early. */
+  const intro = $("[data-intro]"), box = $(".intro__box", intro), dark = $(".intro__dark", intro), film = $("video", intro), screen = $(".lap__screen", show), lap = $(".lap", show);
+  const inside = document.referrer.startsWith(location.origin + "/") && performance.getEntriesByType("navigation")[0]?.type !== "reload";
+  const full = () => { const w = intro.clientWidth, h = intro.clientHeight, s = Math.min(Math.max(w / 1600, h / 868), w / 1240), x = (w - 1600 * s) / 2, y = (h - 1000 * s) / 2; return [[x, y], [x + 1600 * s, y], [x + 1600 * s, y + 1000 * s], [x, y + 1000 * s]]; };
+  const laptop = () => { const r = lap.getBoundingClientRect(), k = r.width / 900, m = new DOMMatrix(getComputedStyle(screen).transform); return [[0, 0], [640, 0], [640, 400], [0, 400]].map(([x, y]) => { const p = m.transformPoint({ x, y }); return [r.left + (p.x / p.w) * k, r.top + (p.y / p.w) * k]; }); };
+  const place = ([[x0, y0], [x1, y1], [x2, y2], [x3, y3]]) => { // the flat box drawn onto any four corners
+    const a = x1 - x2, b = x3 - x2, c = y1 - y2, d = y3 - y2, sx = x0 - x1 + x2 - x3, sy = y0 - y1 + y2 - y3, det = a * d - b * c, g = (sx * d - b * sy) / det, h = (a * sy - sx * c) / det, W = 1600, H = 1000;
+    box.style.transform = `matrix3d(${[(x1 - x0 + g * x1) / W, (y1 - y0 + g * y1) / W, 0, g / W, (x3 - x0 + h * x3) / H, (y3 - y0 + h * y3) / H, 0, h / H, 0, 0, 1, 0, x0, y0, 0, 1].join()})`;
+  };
+  const events = ["pointerdown", "wheel", "keydown", "touchmove"], shut = () => { events.forEach((e) => removeEventListener(e, land)); intro.remove(); };
+  let landed = false;
+  async function land() {
+    if (landed) return; landed = true; intro.classList.add("land");
+    if (!film.videoWidth || !(await start(true))) { shut(); start(false); return; }
+    const from = full(), zoom = (from[1][0] - from[0][0]) / Math.max(1, laptop()[1][0] - laptop()[0][0]), t0 = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, Math.max(0, (now - t0) / 1600)), p = t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2, u = zoom > 1.01 ? (zoom ** (1 - p) - 1) / (zoom - 1) : 1 - p, to = laptop();
+      place(from.map(([x, y], i) => [to[i][0] + (x - to[i][0]) * u, to[i][1] + (y - to[i][1]) * u]));
+      dark.style.opacity = Math.min(1, Math.max(0, 1 - (t - 0.35) / 0.45)); // the page appears around the film, not before it has moved
+      if (t < 1) return requestAnimationFrame(step);
+      box.style.transition = "opacity .2s"; box.style.opacity = 0; setTimeout(shut, 250); // the same picture is waiting on the laptop
+    };
+    requestAnimationFrame(step);
+  }
+  if (still || inside || location.hash || scrollY > 40 || performance.now() > 2500) { intro.remove(); start(false); }
+  else {
+    intro.classList.add("on"); events.forEach((e) => addEventListener(e, land, { passive: true }));
+    film.src = innerWidth > 940 ? film.dataset.wide : film.dataset.small; film.preload = "auto";
+    const late = setTimeout(land, 3500 - performance.now()); // slow connection: never more than 3.5 s of dark
+    film.addEventListener("playing", () => {
+      if (landed) return; clearTimeout(late); setTimeout(land, 7000); place(full()); box.style.opacity = 1;
+      const watch = () => { if (landed) return; place(full()); film.currentTime >= 2.9 ? land() : requestAnimationFrame(watch); }; watch();
+    }, { once: true });
+    film.addEventListener("error", land, { once: true }); film.play().catch(land);
+  }
 }
 
 /* circuit line through the AI steps, drawn from the real position of each number */
