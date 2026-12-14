@@ -68,11 +68,28 @@ if (field) {
     draw();
   };
   const tick = (now) => { const step = Math.min((now - last) / 1000, 0.05); last = now; time += step; const e = 1 - Math.pow(0.95, step * 60); lean.x += (lean.tx - lean.x) * e; lean.y += (lean.ty - lean.y) * e; draw(); id = requestAnimationFrame(tick); };
-  const run = () => { cancelAnimationFrame(id); if (seen && !document.hidden && !matchMedia("(prefers-reduced-motion: reduce)").matches) { last = performance.now(); id = requestAnimationFrame(tick); } };
+  const run = () => { cancelAnimationFrame(id); if (seen && !document.hidden && !matchMedia("(prefers-reduced-motion: reduce)").matches && !$(".hero.is-held")) { last = performance.now(); id = requestAnimationFrame(tick); } };
   fit(); new ResizeObserver(fit).observe(field);
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(field);
-  document.addEventListener("visibilitychange", run);
+  document.addEventListener("visibilitychange", run); addEventListener("hold", run);
   addEventListener("pointermove", (e) => { const r = field.getBoundingClientRect(), c = (v) => Math.max(-1, Math.min(1, v)); lean.tx = 30 * c(((e.clientX - r.left) / r.width - 0.7) * 2); lean.ty = 20 * c(((e.clientY - r.top) / r.height - 0.5) * 2); }, { passive: true });
+}
+
+/* the laptop and phone in the hero: CSS plays the story, this only fits it to the space, starts it when the pictures are ready and pauses it */
+const show = $("[data-show]");
+if (show) {
+  const hero = show.closest(".hero"), hold = $("[data-hold]"), clip = $(".clip", show), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let on = false; // the logo film follows the same pauses as the rest of the scene
+  const film = () => { if (!on || clip.ended) return; hero.matches(".is-off, .is-held") ? clip.pause() : clip.play().catch((e) => { if (e.name === "NotAllowedError") clip.poster = "/media/hero/logo.webp"; }); };
+  $(".lap__screen", show).addEventListener("animationstart", (e) => { if (e.target === e.currentTarget) { on = true; film(); } });
+  new ResizeObserver(() => show.style.setProperty("--s", show.clientWidth / 920)).observe(show);
+  new IntersectionObserver(([e]) => { hero.classList.toggle("is-off", !e.isIntersecting); film(); }).observe(show);
+  const ready = still ? null : new Promise((r) => { clip.addEventListener("canplaythrough", r, { once: true }); clip.addEventListener("error", r, { once: true }); setTimeout(r, 4000); clip.preload = "auto"; clip.load(); });
+  Promise.all([ready, ...$$("img", show).map((i) => i.decode())]).then(() => {
+    show.classList.add("go");
+    hold.hidden = still;
+  }, () => {}); // a picture that fails to load leaves the wave on its own
+  hold.addEventListener("click", () => { const held = hero.classList.toggle("is-held"); hold.setAttribute("aria-label", held ? hold.dataset.play : hold.dataset.pause); film(); dispatchEvent(new Event("hold")); });
 }
 
 /* circuit line through the AI steps, drawn from the real position of each number */

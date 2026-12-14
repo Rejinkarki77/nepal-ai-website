@@ -11,7 +11,7 @@ from icons import ICONS
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BASE = 'https://nexaflownp.com'
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; "
-       "img-src 'self' data:; connect-src 'self' https://svjglbxmeodcfiodupvf.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'")
+       "img-src 'self' data:; media-src 'self'; connect-src 'self' https://svjglbxmeodcfiodupvf.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'")
 
 
 def read(p): return io.open(p, encoding='utf-8', newline='').read().replace('\r\n', '\n')
@@ -150,10 +150,19 @@ IND = json.loads(read('site-src/industry.json'))
 for L in (EN, NE):
     R, O, lang = L['root'], L['other'], L['lang']
 
+    pic = lambda n, w, h, c='': f'<img{c} src="/media/hero/{n}.webp" width="{w}" height="{h}" alt="" decoding="async" fetchpriority="low">'
+    chat = L['chat']
+    show = f'''<div class="show" data-show aria-hidden="true"><div class="show__stage">
+<div class="lap"><div class="lap__lid">{pic('lid', 9720, 456)}</div>{pic('laptop', 900, 760, ' class="lap__open"')}<div class="lap__screen"><video class="clip" src="/media/hero/logo.mp4" width="640" height="400" muted playsinline disablepictureinpicture preload="none" tabindex="-1"></video><div class="sites">{pic('wave', 640, 780, ' class="site-a"')}{pic('atomy', 640, 1020, ' class="site-b"')}</div></div></div>
+<div class="tel">{pic('phone', 460, 860)}<div class="tel__screen"><p class="tel__top"><b>{chat[0]}</b><span>{chat[1]}</span></p>{''.join(f'<p class="say say--{i + 1}">{t}</p>' for i, t in enumerate(chat[2:]))}</div></div>
+{pic('bubble', 420, 420, ' class="pop pop--ask"')}{pic('badge', 360, 360, ' class="pop pop--done"')}
+</div></div>'''
     hero = f'''<section class="hero ink">
 <div class="field" data-field aria-hidden="true" lang="en"></div>
+{show}
 <div class="wrap"><div>{eyebrow(L['eyebrow'])}<h1>{L['h1']}</h1><p class="text">{L['line']}</p><div class="btns">{btn(R + 'services/', L['explore'])}{btn(book(L), L['talk_us'], 'line')}</div></div>
 <p class="stamp" aria-hidden="true" lang="en"><span>{L['art'][2]}</span><span>{L['art'][3]}</span></p></div>
+<button class="hold" type="button" data-hold aria-label="{L['pause']}" data-play="{L['play']}" data-pause="{L['pause']}" hidden><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path class="hold__pause" d="M5 3v10M11 3v10"/><path class="hold__play" d="M5 3l8 5-8 5z"/></svg></button>
 </section>'''
     feat = '<div class="cards">' + ''.join(f'<a class="card" href="{R}services/#{k}">{tile(k)}<span class="no">{num(L, i + 1)}</span><h3>{L["serv"][k][0]}</h3><p>{L["serv"][k][1]}</p></a>' for i, k in enumerate(FEATURED)) + '</div>'
     about = f'''<div class="two"><div>{eyebrow(L['about_e'], 3, L)}<h2>{L['about_h']}</h2><p class="text">{L['about_p']}</p>{go(R + 'about/', L['about_more'])}</div>
