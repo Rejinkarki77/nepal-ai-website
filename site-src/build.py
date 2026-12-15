@@ -150,14 +150,17 @@ IND = json.loads(read('site-src/industry.json'))
 for L in (EN, NE):
     R, O, lang = L['root'], L['other'], L['lang']
 
-    pic = lambda n, w, h, c='': f'<img{c} src="/media/hero/{n}.webp" width="{w}" height="{h}" alt="" decoding="async" fetchpriority="low">'
+    # sharp pictures: the -2x files have twice the pixels, the browser takes them on sharp screens; sizes says how wide each is drawn
+    SZ = dict(laptop='(min-width: 941px) min(675px, 49vw), min(90vw, 470px)', phone='(min-width: 941px) min(283px, 20vw), min(37vw, 197px)', wave='(min-width: 941px) min(470px, 34vw), min(63vw, 330px)')
+    SZ.update(atomy=SZ['wave'], end=SZ['wave'])
+    pic = lambda n, w, h, c='': f'<img{c} src="/media/hero/{n}.webp"' + (f' srcset="/media/hero/{n}.webp {w}w, /media/hero/{n}-2x.webp {w * 2}w" sizes="{SZ[n]}"' if n in SZ else '') + f' width="{w}" height="{h}" alt="" decoding="async" fetchpriority="low">'
     chat = L['chat']
     show = f'''<div class="show" data-show aria-hidden="true"><div class="show__stage">
-<div class="lap"><div class="lap__lid">{pic('lid', 9720, 456)}</div>{pic('laptop', 900, 760, ' class="lap__open"')}<div class="lap__screen">{pic('logo', 800, 500, ' class="clip"')}<div class="sites">{pic('wave', 640, 780, ' class="site-a"')}{pic('atomy', 640, 1020, ' class="site-b"')}</div></div></div>
+<div class="lap"><div class="lap__lid">{pic('lid', 9720, 456)}</div>{pic('laptop', 900, 760, ' class="lap__open"')}<div class="lap__screen">{pic('end', 800, 500, ' class="clip"')}<div class="sites">{pic('wave', 640, 780, ' class="site-a"')}{pic('atomy', 640, 1020, ' class="site-b"')}</div></div></div>
 <div class="tel">{pic('phone', 460, 860)}<div class="tel__screen"><p class="tel__top"><b>{chat[0]}</b><span>{chat[1]}</span></p>{''.join(f'<p class="say say--{i + 1}">{t}</p>' for i, t in enumerate(chat[2:]))}</div></div>
 {pic('bubble', 420, 420, ' class="pop pop--ask"')}{pic('badge', 360, 360, ' class="pop pop--done"')}
 </div></div>'''
-    intro = f'''<div class="intro" data-intro><div class="intro__dark"></div><div class="intro__box" aria-hidden="true"><video muted playsinline disablepictureinpicture preload="none" tabindex="-1" data-wide="/media/hero/film.mp4" data-small="/media/hero/film-s.mp4"></video></div><button class="intro__skip" type="button">{L['film_skip']}</button></div>'''
+    intro = f'''<div class="intro" data-intro><div class="intro__dark"></div><div class="intro__box" aria-hidden="true"><video muted playsinline disablepictureinpicture preload="none" tabindex="-1"></video></div></div>'''
     hero = f'''{intro}<section class="hero ink">
 <div class="field" data-field aria-hidden="true" lang="en"></div>
 {show}

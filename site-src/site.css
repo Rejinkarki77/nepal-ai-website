@@ -82,15 +82,13 @@ em { color: var(--coral); font-family: var(--serif); font-size: 1.09em; font-sty
 .stamp span { padding: 7px 9px; margin: -7px -9px; border-radius: 3px; background: rgba(22, 22, 21, .82); white-space: pre; }
 
 /* the logo film: fills the whole screen first, then site.js shrinks the 1600 x 1000 box onto the laptop's screen.
-   If the script never takes over, the cover removes itself after 4 s. */
+   It lasts 2 s. If the script never takes over, the cover removes itself after 2.5 s. */
 .show.set { --w: 2.3s; }
-.intro { position: fixed; inset: 0; z-index: 60; overflow: hidden; animation: intro-off .3s 4s forwards; }
+.intro { position: fixed; inset: 0; z-index: 60; overflow: hidden; animation: intro-off .3s 2.5s forwards; }
 .intro.on { animation: none; } .intro.land { pointer-events: none; }
 .intro__dark { position: absolute; inset: 0; background: #0D0D0D; }
 .intro__box { position: absolute; top: 0; left: 0; width: 1600px; height: 1000px; overflow: hidden; border-radius: 22px; background: #0D0D0D; transform-origin: 0 0; opacity: 0; }
 .intro__box video { position: absolute; top: 66px; left: -170px; width: 1920px; height: 868px; max-width: none; }
-.intro__skip { position: absolute; right: var(--pad); bottom: 24px; min-width: 64px; min-height: 44px; padding: 0 18px; border: 1px solid rgba(244, 241, 234, .35); border-radius: 4px; background: rgba(13, 13, 13, .6); color: #F4F1EA; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
-.land .intro__skip { opacity: 0; transition: opacity .2s; }
 @media (max-aspect-ratio: 7/5) { .intro__box video { -webkit-mask: linear-gradient(transparent, #000 16%, #000 84%, transparent); mask: linear-gradient(transparent, #000 16%, #000 84%, transparent); } } /* upright screens: the film melts into the dark above and below */
 @keyframes intro-off { to { visibility: hidden; opacity: 0; } }
 @media (scripting: none), (prefers-reduced-motion: reduce) { .intro { display: none; } }
