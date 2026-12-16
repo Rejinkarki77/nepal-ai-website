@@ -47,7 +47,7 @@ def tile(k): return f'<span class="tile"><svg width="21" height="21" viewBox="0 
 def top(e, h1, side, cls=''): return f'<section class="top ink {cls}">\n<div class="wrap"><div>{e}<h1>{h1}</h1></div><div>{side}</div></div>\n</section>'
 def cards(items): return '<div class="cards">' + ''.join(f'<div class="card"><h3>{t}</h3><p>{d}</p></div>' for t, d in items) + '</div>'
 def works(L, items, h='h3'):
-    return '<div class="cards cards--2">' + ''.join(f'<a class="work" href="{u}" target="_blank" rel="noopener"><span class="shot"><img src="/images/project-{k}.webp" alt="{alt}" width="960" height="600"{LAZY}></span><span class="say"><{h}>{t}</{h}><span>{d}</span><span class="go">{L["visit"]}{UP}</span></span></a>' for k, t, d, u, alt in items) + '</div>'
+    return f'<div class="cards {"cards--solo" if len(items) == 1 else "cards--2"}">' + ''.join(f'<a class="work" href="{u}" target="_blank" rel="noopener"><span class="shot"><img src="/images/project-{k}.webp" alt="{alt}" width="960" height="600"{LAZY}></span><span class="say"><{h}>{t}</{h}><span>{d}</span><span class="go">{L["visit"]}{UP}</span></span></a>' for k, t, d, u, alt in items) + '</div>'
 def steps(L, e, h, items, n=None): return section(head(eyebrow(e, n, L), h) + '<ol class="steps">' + ''.join(f'<li><h3>{t}</h3><p>{d}</p></li>' for t, d in items) + '</ol>')
 def band(L, key=None, e=None, h=None, p=None, b=None, extra=''):
     return f'<section class="section sand band"><div class="wrap"><div>{eyebrow(e or L["cta_e"])}<h2>{h or L["cta_h"]}</h2><p class="text">{p or L["cta_p"]}</p>{extra}</div>{btn(book(L, key), b or L["cta_b"], "ink")}</div></section>'
@@ -165,7 +165,7 @@ for L in (EN, NE):
 <div class="field" data-field aria-hidden="true" lang="en"></div>
 {show}
 <div class="wrap"><div>{eyebrow(L['eyebrow'])}<h1>{L['h1']}</h1><p class="text">{L['line']}</p><div class="btns">{btn(R + 'services/', L['explore'])}{btn(book(L), L['talk_us'], 'line')}</div></div>
-<p class="stamp" aria-hidden="true" lang="en"><span>{L['art'][2]}</span><span>{L['art'][3]}</span></p></div>
+<p class="stamp" aria-hidden="true" lang="en"><span>{L['art'][2]}</span></p></div>
 <button class="hold" type="button" data-hold aria-label="{L['pause']}" data-play="{L['play']}" data-pause="{L['pause']}" hidden><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path class="hold__pause" d="M5 3v10M11 3v10"/><path class="hold__play" d="M5 3l8 5-8 5z"/></svg></button>
 </section>'''
     feat = f'<div class="cards{" cards--2" if len(FEATURED) == 2 else ""}">' + ''.join(f'<a class="card" href="{R}services/#{k}">{tile(k)}<span class="no">{num(L, i + 1)}</span><h3>{L["serv"][k][0]}</h3><p>{L["serv"][k][1]}</p></a>' for i, k in enumerate(FEATURED)) + '</div>'
@@ -211,11 +211,10 @@ for L in (EN, NE):
             f'{O}for/{k}/', [ORG] + [{a: b for a, b in x.items() if a != '@context'} for x in d['ld']])
 
 w = EN['works']
-page(EN, '/portfolio/', 'Work | Websites by Nexaflow, Bhaktapur', 'Two live websites built by Nexaflow: Wave Fitness, a gym in Bhaktapur, and Atomy Essence Nepal, an online store. Open both and see.', '\n'.join([
-    top(eyebrow('Live work'), 'Open it <em>today.</em>', f'<p class="text">Two websites we built, both online now.</p>{btn(book(EN), EN["talk"])}'),
+page(EN, '/portfolio/', 'Work | Websites by Nexaflow, Bhaktapur', 'A live website built by Nexaflow: Atomy Essence Nepal, an online skin-care store in English and Nepali. Open it and see.', '\n'.join([
+    top(eyebrow('Live work'), 'Open it <em>today.</em>', f'<p class="text">A website we built, online now.</p>{btn(book(EN), EN["talk"])}'),
     section(works(EN, [
-        (w[0][0], w[0][1], 'A gym website with coaching, membership plans in rupees, opening hours and a plan cart.', w[0][3], w[0][4]),
-        (w[1][0], w[1][1], 'A skin care store in English and Nepali, with a cart and ordering on WhatsApp. It is an independent store; Atomy is a trademark of Atomy Co., Ltd.', w[1][3], w[1][4])], 'h2')), band(EN)]))
+        (w[0][0], w[0][1], 'A skin care store in English and Nepali, with a cart and ordering on WhatsApp. It is an independent store; Atomy is a trademark of Atomy Co., Ltd.', w[0][3], w[0][4])], 'h2')), band(EN)]))
 
 page(EN, '/privacy/', 'Privacy Policy | Nexaflow', 'What the Nexaflow website collects, why, and the choices you have. Short and in plain words.',
      top('', 'Privacy <em>policy.</em>', '<p class="text">What we collect, why, and your choices. Last updated 13 December 2026.</p>') + '\n' + section('<div class="prose">' + read('site-src/privacy.html').replace('NEXAFLOW', 'Nexaflow') + '</div>'))
