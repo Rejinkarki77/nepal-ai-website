@@ -168,9 +168,8 @@ for L in (EN, NE):
 <p class="stamp" aria-hidden="true" lang="en"><span>{L['art'][2]}</span><span>{L['art'][3]}</span></p></div>
 <button class="hold" type="button" data-hold aria-label="{L['pause']}" data-play="{L['play']}" data-pause="{L['pause']}" hidden><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path class="hold__pause" d="M5 3v10M11 3v10"/><path class="hold__play" d="M5 3l8 5-8 5z"/></svg></button>
 </section>'''
-    feat = '<div class="cards">' + ''.join(f'<a class="card" href="{R}services/#{k}">{tile(k)}<span class="no">{num(L, i + 1)}</span><h3>{L["serv"][k][0]}</h3><p>{L["serv"][k][1]}</p></a>' for i, k in enumerate(FEATURED)) + '</div>'
-    about = f'''<div class="two"><div>{eyebrow(L['about_e'], 3, L)}<h2>{L['about_h']}</h2><p class="text">{L['about_p']}</p>{go(R + 'about/', L['about_more'])}</div>
-<div class="nums">{''.join(f'<div><b>{n}</b><p><strong>{t}</strong><span>{d}</span></p></div>' for n, t, d in L['nums'])}</div></div>'''
+    feat = f'<div class="cards{" cards--2" if len(FEATURED) == 2 else ""}">' + ''.join(f'<a class="card" href="{R}services/#{k}">{tile(k)}<span class="no">{num(L, i + 1)}</span><h3>{L["serv"][k][0]}</h3><p>{L["serv"][k][1]}</p></a>' for i, k in enumerate(FEATURED)) + '</div>'
+    about = f'''<div class="two"><div>{eyebrow(L['about_e'], 3, L)}<h2>{L['about_h']}</h2></div><div><p class="text">{L['about_p']}</p>{go(R + 'about/', L['about_more'])}</div></div>'''
     org = dict(ORG, hasOfferCatalog={"@type": "OfferCatalog", "name": "Services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": L['serv'][k][0], "description": L['serv'][k][1]}} for k in KEYS]})
     page(L, R, L['home_title'], L['home_desc'], '\n'.join([
         hero,

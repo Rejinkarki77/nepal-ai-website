@@ -3,7 +3,7 @@
 <em> marks the coral italic words."""
 
 KEYS = ['software', 'web', 'ai', 'saas', 'shop', 'seen']  # order on the services page
-FEATURED = KEYS[:3]  # the three on the home page
+FEATURED = ['web', 'ai']  # the two on the home page: what we can show working today
 
 # Put the real numbers here (digits only, with 977 in front). The links appear by themselves once they are filled in.
 WHATSAPP = ''
@@ -16,8 +16,8 @@ EN = dict(
  for_label='AI automation for', for_=[('Bakeries', '@/for/bakeries/'), ('Cafes', '@/for/cafes/'), ('Restaurants', '@/for/restaurants/'), ('Hotels', '@/for/hotels/')],
  home_title='Nexaflow | Software, Websites & AI Systems in Bhaktapur, Nepal',
  home_desc='Nexaflow is an IT company in Bhaktapur, Nepal. We build software, websites and AI systems, and help you choose what’s worth building.',
- eyebrow='Welcome to Nexaflow &nbsp;/&nbsp; Bhaktapur, Nepal', h1='Make what’s <em>next flow.</em>',
- line='Your technology partner for the big decisions. We build software, websites and AI systems, and help you choose what’s worth building.',
+ eyebrow='Welcome to Nexaflow &nbsp;/&nbsp; Bhaktapur, Nepal', h1='Never miss <em>a customer.</em>',
+ line='We build websites and AI helpers that answer your customers on WhatsApp, Messenger and Instagram, for cafes, shops and hotels in Nepal.',
  chat=('AI assistant', 'Example chat', 'Table for 4 tonight?', 'Yes, at 7 pm. Shall I book it?', 'Yes please', 'Booked. See you at 7.'), pause='Pause motion', play='Play motion',
  explore='Explore services', talk_us='Talk to us', art=('Nexaflow &nbsp;/&nbsp; Field study', 'Fig. 01', 'Systems in flow', '27.67° N &nbsp; 85.43° E'),
  feat_e='What we do', feat='Featured services.', all='View all six services',
@@ -27,7 +27,6 @@ EN = dict(
  about_e='About Nexaflow', about_h='A steady partner for what comes next.',
  about_p='We’re an IT company based in Bhaktapur, Nepal. We help teams decide what to build, then bring the right mix of software, web and AI expertise to make it happen. We start by listening, explain the trade-offs in plain language, and help you choose a next step that fits your goals and budget.',
  about_more='Meet the founders',
- nums=[('06', 'Service areas', 'Software, web, SaaS and three AI specialties'), ('02', 'Founders', 'Rejin Karki and Nimesh Pokherel'), ('01', 'Home base', 'Bhaktapur, Nepal')],
  form_e='Get in touch', form_h='Let’s talk about <em>what’s next.</em>', form_p='Tell us what you’re weighing up. You don’t need a finished brief to start the conversation.',
  f=dict(person='Name', person_ph='Your name', reach='Email or phone', reach_ph='you@company.com', service='Service', unsure='Not sure yet', day='Best day for a call', note='What are you working on?', note_ph='A little about your project', send='Send inquiry', trap='Leave this empty'),
  t=dict(needName='Please enter your name.', needReach='Please enter an email or a phone number, so we can reply.', sending='Sending...', ok='Thank you, {name}. Your message has reached us, and we will reply soon.', bad='Your message did not go through. Please email us instead:', subject='Inquiry: {service} | Nexaflow'),
@@ -60,8 +59,8 @@ NE = dict(
  for_label='AI अटोमेसन', for_=[('बेकरी', '@/ne/for/bakeries/'), ('क्याफे', '@/ne/for/cafes/'), ('रेस्टुरेन्ट', '@/ne/for/restaurants/'), ('होटल', '@/ne/for/hotels/')],
  home_title='Nexaflow | भक्तपुरको सफ्टवेयर, वेबसाइट र AI कम्पनी',
  home_desc='Nexaflow भक्तपुर, नेपालको IT कम्पनी हो। हामी सफ्टवेयर, वेबसाइट र AI प्रणाली बनाउँछौँ, र के बनाउनु ठीक हुन्छ भन्ने रोज्न सघाउँछौँ।',
- eyebrow='Nexaflow मा स्वागत छ &nbsp;/&nbsp; भक्तपुर, नेपाल', h1='अबको काम <em>सहज बनाऔँ।</em>',
- line='ठूला निर्णयमा तपाईंको प्रविधि साझेदार। हामी सफ्टवेयर, वेबसाइट र AI प्रणाली बनाउँछौँ, र के बनाउनु ठीक हुन्छ भन्ने रोज्न सघाउँछौँ।',
+ eyebrow='Nexaflow मा स्वागत छ &nbsp;/&nbsp; भक्तपुर, नेपाल', h1='कुनै ग्राहक <em>नछुटोस्।</em>',
+ line='हामी नेपालका क्याफे, पसल र होटलका लागि वेबसाइट बनाउँछौँ, र WhatsApp, Messenger र Instagram मा ग्राहकलाई तुरुन्त जवाफ दिने AI सहायक पनि।',
  chat=('AI सहायक', 'नमुना कुराकानी', 'आज साँझ ४ जनाको टेबल छ?', 'छ, ७ बजे। बुक गरिदिऊँ?', 'हुन्छ', 'बुक भयो। ७ बजे भेटौँला।'), pause='एनिमेसन रोक्नुहोस्', play='एनिमेसन चलाउनुहोस्',
  explore='सेवाहरू हेर्नुहोस्', talk_us='हामीसँग कुरा गर्नुहोस्', art=('Nexaflow &nbsp;/&nbsp; Field study', 'Fig. 01', 'Systems in flow', '27.67° N &nbsp; 85.43° E'),
  feat_e='हामी के गर्छौँ', feat='मुख्य सेवाहरू।', all='सबै छ सेवा हेर्नुहोस्',
@@ -71,7 +70,6 @@ NE = dict(
  about_e='Nexaflow को बारेमा', about_h='अबको बाटोमा भरपर्दो साझेदार।',
  about_p='हामी भक्तपुर, नेपालको IT कम्पनी हौँ। के बनाउने भन्ने निर्णयमा सघाउँछौँ, अनि सफ्टवेयर, वेब र AI मिलाएर त्यो काम पूरा गर्छौँ। पहिले तपाईंको कुरा सुन्छौँ, विकल्प सरल भाषामा बुझाउँछौँ, र तपाईंको लक्ष्य र बजेटमा मिल्ने कदम रोज्न साथ दिन्छौँ।',
  about_more='संस्थापकलाई चिन्नुहोस्',
- nums=[('०६', 'सेवाका क्षेत्र', 'सफ्टवेयर, वेब, SaaS र तीन AI सेवा'), ('०२', 'संस्थापक', 'Rejin Karki र Nimesh Pokherel'), ('०१', 'हाम्रो ठाउँ', 'भक्तपुर, नेपाल')],
  form_e='सम्पर्क गर्नुहोस्', form_h='अब के गर्ने, <em>कुरा गरौँ।</em>', form_p='तपाईं के सोच्दै हुनुहुन्छ, हामीलाई भन्नुहोस्। कुरा सुरु गर्न पूरा योजना चाहिँदैन।',
  f=dict(person='नाम', person_ph='तपाईंको नाम', reach='इमेल वा फोन', reach_ph='you@company.com', service='सेवा', unsure='अहिले निश्चित छैन', day='कुरा गर्न मिल्ने दिन', note='तपाईं केमा काम गर्दै हुनुहुन्छ?', note_ph='तपाईंको कामबारे छोटो विवरण', send='सन्देश पठाउनुहोस्', trap='यो खाली छोड्नुहोस्'),
  t=dict(needName='कृपया आफ्नो नाम लेख्नुहोस्।', needReach='हामीले जवाफ दिन सकौँ भनेर इमेल वा फोन नम्बर लेख्नुहोस्।', sending='पठाउँदै...', ok='धन्यवाद, {name}। तपाईंको सन्देश हामीले पायौँ। चाँडै जवाफ दिनेछौँ।', bad='सन्देश पठाउन सकिएन। कृपया इमेल गर्नुहोस्:', subject='सोधपुछ: {service} | Nexaflow'),
