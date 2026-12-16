@@ -11,7 +11,7 @@ from icons import ICONS
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BASE = 'https://nexaflownp.com'
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; "
-       "img-src 'self' data:; media-src 'self'; connect-src 'self' https://svjglbxmeodcfiodupvf.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'")
+       "img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'")
 
 
 def read(p): return io.open(p, encoding='utf-8', newline='').read().replace('\r\n', '\n')

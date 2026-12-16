@@ -1,10 +1,8 @@
 "use strict";
 /* Nexaflow. Readable source; build.py writes the minified /site.js. Edit the block below when details change. */
 const CONFIG = {
-  email: ["nexaflownp", "gmail.com"].join("@"), // joined at run time so simple scrapers do not pick it up
-  // The publishable key can only ADD a booking, never read one. A database trigger then emails each booking to the inbox.
-  db: "https://svjglbxmeodcfiodupvf.supabase.co",
-  key: "sb_publishable_HdtavQYEN0VP1gEAYQU7vg_xRw2Gvbv"
+  email: ["nexaflownp", "gmail.com"].join("@") // joined at run time so simple scrapers do not pick it up
+  // The form posts to /api/lead (a Cloudflare function). The database key lives there, server-side only.
 };
 const LOADED = Date.now();
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -171,10 +169,10 @@ if (form) {
     btn.disabled = true; word.textContent = T.sending;
     let ok = false;
     try {
-      const r = await fetch(CONFIG.db + "/rest/v1/leads", {
+      const r = await fetch("/api/lead", {
         method: "POST", signal: AbortSignal.timeout(12000),
-        headers: { "Content-Type": "application/json", apikey: CONFIG.key, Authorization: "Bearer " + CONFIG.key, Prefer: "return=minimal" },
-        body: JSON.stringify({ name: name.slice(0, 120), business: null, business_type: f.service.value.slice(0, 60), message: note, source: (new URLSearchParams(location.search).get("utm_source") || "website form").slice(0, 80) })
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, reach, service: f.service.value, day: f.day.value, note: f.note.value, hp: f.website.value, elapsed: Date.now() - LOADED, source: new URLSearchParams(location.search).get("utm_source") || "website form" })
       });
       ok = r.ok;
     } catch (_) {}
