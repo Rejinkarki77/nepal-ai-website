@@ -47,7 +47,9 @@ def tile(k): return f'<span class="tile"><svg width="21" height="21" viewBox="0 
 def top(e, h1, side, cls=''): return f'<section class="top ink {cls}">\n<div class="wrap"><div>{e}<h1>{h1}</h1></div><div>{side}</div></div>\n</section>'
 def cards(items): return '<div class="cards">' + ''.join(f'<div class="card"><h3>{t}</h3><p>{d}</p></div>' for t, d in items) + '</div>'
 def works(L, items, h='h3'):
-    return f'<div class="cards {"cards--solo" if len(items) == 1 else "cards--2"}">' + ''.join(f'<a class="work" href="{u}" target="_blank" rel="noopener"><span class="shot"><img src="/images/project-{k}.webp" alt="{alt}" width="960" height="600"{LAZY}></span><span class="say"><{h}>{t}</{h}><span>{d}</span><span class="go">{L["visit"]}{UP}</span></span></a>' for k, t, d, u, alt in items) + '</div>'
+    solo = len(items) == 1  # one flagship project reads better as a full-width feature card than a lonely grid cell
+    cards = ''.join(f'<a class="work{" work--feature" if solo else ""}" href="{u}" target="_blank" rel="noopener"><span class="shot"><img src="/images/project-{k}.webp" alt="{alt}" width="960" height="600"{LAZY}></span><span class="say"><{h}>{t}</{h}><span>{d}</span><span class="go">{L["visit"]}{UP}</span></span></a>' for k, t, d, u, alt in items)
+    return cards if solo else '<div class="cards cards--2">' + cards + '</div>'
 def steps(L, e, h, items, n=None): return section(head(eyebrow(e, n, L), h) + '<ol class="steps">' + ''.join(f'<li><h3>{t}</h3><p>{d}</p></li>' for t, d in items) + '</ol>')
 def band(L, key=None, e=None, h=None, p=None, b=None, extra=''):
     return f'<section class="section sand band"><div class="wrap"><div>{eyebrow(e or L["cta_e"])}<h2>{h or L["cta_h"]}</h2><p class="text">{p or L["cta_p"]}</p>{extra}</div>{btn(book(L, key), b or L["cta_b"], "ink")}</div></section>'
