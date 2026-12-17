@@ -156,7 +156,7 @@ for L in (EN, NE):
     pic = lambda n, w, h, c='': f'<img{c} src="/media/hero/{n}.webp"' + (f' srcset="/media/hero/{n}.webp {w}w, /media/hero/{n}-2x.webp {w * 2}w" sizes="{SZ[n]}"' if n in SZ else '') + f' width="{w}" height="{h}" alt="" decoding="async" fetchpriority="low">'
     chat = L['chat']
     show = f'''<div class="show" data-show aria-hidden="true"><div class="show__stage">
-<div class="lap"><div class="lap__lid">{pic('lid', 9720, 456)}</div>{pic('laptop', 900, 760, ' class="lap__open"')}<div class="lap__screen">{pic('end', 800, 500, ' class="clip"')}<div class="sites">{pic('wave', 640, 780, ' class="site-a"')}{pic('atomy', 640, 1020, ' class="site-b"')}</div></div></div>
+<div class="lap"><div class="lap__lid">{pic('lid', 9720, 456)}</div>{pic('laptop', 900, 760, ' class="lap__open"')}<div class="lap__screen">{pic('end', 800, 500, ' class="clip"')}<div class="sites">{pic('atomy', 640, 1020, ' class="site-b"')}</div></div></div>
 <div class="tel">{pic('phone', 460, 860)}<div class="tel__screen"><p class="tel__top"><b>{chat[0]}</b><span>{chat[1]}</span></p>{''.join(f'<p class="say say--{i + 1}">{t}</p>' for i, t in enumerate(chat[2:]))}</div></div>
 {pic('bubble', 420, 420, ' class="pop pop--ask"')}{pic('badge', 360, 360, ' class="pop pop--done"')}
 </div></div>'''
