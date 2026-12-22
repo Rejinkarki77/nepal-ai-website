@@ -42,7 +42,7 @@ def eyebrow(t, n=None, L=EN): return f'<p class="eyebrow">{num(L, n) + " &nbsp;/
 def num(L, n): return f'{n:02d}' if L['lang'] == 'en' else f'{n:02d}'.translate({48 + i: c for i, c in enumerate('०१२३४५६७८९')})
 def section(inner, kind='paper', id_=''): return f'<section class="section {kind}"{f" id={chr(34)}{id_}{chr(34)}" if id_ else ""}>\n<div class="wrap">{inner}</div>\n</section>'
 def head(e, h, p='', side=''): return f'<div class="head"><div>{e}<h2>{h}</h2>{f"<p class={chr(34)}text{chr(34)}>{p}</p>" if p else ""}</div>{side}</div>'
-def tile(k): return f'<span class="tile"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">{ICONS[k]}</svg></span>'
+def tile(k): return f'<span class="tile"><svg width="37" height="37" viewBox="0 0 48 48" fill="currentColor" stroke="currentColor" stroke-width=".5" stroke-linejoin="round" aria-hidden="true">{ICONS[k]}</svg></span>'
 
 def top(e, h1, side, cls=''): return f'<section class="top ink {cls}">\n<div class="wrap"><div>{e}<h1>{h1}</h1></div><div>{side}</div></div>\n</section>'
 def cards(items): return '<div class="cards">' + ''.join(f'<div class="card"><h3>{t}</h3><p>{d}</p></div>' for t, d in items) + '</div>'
