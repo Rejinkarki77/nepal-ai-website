@@ -153,13 +153,31 @@ if (form) {
   f.service.addEventListener("change", sync); sync();
   const now = new Date(); f.day.min = new Date(now - now.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 
-  const isContact = (v) => /^\S+@\S+\.\S{2,}$/.test(v) || (/^[\d\s()+-]+$/.test(v) && v.replace(/\D/g, "").length >= 7 && v.replace(/\D/g, "").length <= 15);
+  /* one box, two answers: a valid email, or exactly 10 digits. functions/api/lead.js checks the same rule again. */
+  const EMAIL = /^[^\s@]+@(?:[^\s@.]+\.)+[^\s@.]{2,}$/, tidy = (v) => v.replace(/[०-९]/g, (c) => c.charCodeAt(0) - 0x966).trim(); // Nepali digits become 0-9
+  const isContact = (v) => EMAIL.test(v) || /^\d{10}$/.test(v);
   const mark = (el, msg) => { $("#" + el.id + "-err").textContent = msg; msg ? el.setAttribute("aria-invalid", "true") : el.removeAttribute("aria-invalid"); };
-  [f.person, f.reach].forEach((el) => el.addEventListener("input", () => mark(el, "")));
+  f.person.addEventListener("input", () => mark(f.person, ""));
+  const box = f.reach, judge = () => { const v = tidy(box.value), good = isContact(v); box.toggleAttribute("data-ok", good); if (good || !v) mark(box, ""); return good || !v; };
+  let phone = "", extra = ""; // the digits showing, and any refused after the tenth
+  box.addEventListener("input", (e) => {
+    const raw = box.value.replace(/[०-९]/g, tidy), at = box.selectionStart;
+    if (/\d/.test(raw) && /^[\d\s]+$/.test(raw)) { // only digits so far: a phone number
+      const d = raw.replace(/\s/g, ""), eleventh = d.length === 11 && phone.length === 10 && e.inputType !== "insertFromPaste";
+      extra = eleventh ? (at === raw.length ? extra + d[10] : "") : d.slice(10);
+      phone = eleventh ? phone : d.slice(0, 10);
+      if (phone !== box.value) { box.value = phone; const c = Math.min(10, raw.slice(0, at).replace(/\s/g, "").length - eleventh); box.setSelectionRange(c, c); }
+    } else {
+      if (extra && raw === phone + "@") box.value = phone + extra + "@"; // it was an email that starts with a long number
+      phone = extra = "";
+    }
+    judge();
+  });
+  box.addEventListener("blur", () => { if (box.value !== tidy(box.value)) box.value = tidy(box.value); if (!judge()) mark(box, T.needReach); });
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault(); state.textContent = ""; delete state.dataset.kind;
-    const name = f.person.value.trim(), reach = f.reach.value.trim().replace(/[०-९]/g, (c) => c.charCodeAt(0) - 0x966); // Nepali digits
+    const name = f.person.value.trim(), reach = tidy(box.value);
     mark(f.person, name ? "" : T.needName); mark(f.reach, isContact(reach) ? "" : T.needReach);
     const bad = $('[aria-invalid="true"]', form); if (bad) { bad.focus(); return; }
     const thanks = () => { state.dataset.kind = "ok"; state.textContent = T.ok.replace("{name}", () => name); };
@@ -177,7 +195,7 @@ if (form) {
       ok = r.ok;
     } catch (_) {}
     btn.disabled = false; word.textContent = label;
-    if (ok) { form.reset(); sync(); thanks(); return; }
+    if (ok) { form.reset(); sync(); judge(); thanks(); return; }
     const a = document.createElement("a"); a.textContent = CONFIG.email;
     a.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Inquiry: " + f.service.value)}&body=${encodeURIComponent(name + "\n" + note)}`;
     state.dataset.kind = "bad"; state.append(T.bad + " ", a);

@@ -19,7 +19,8 @@ function throttled(ip, limit = 5, windowMs = 600000) { // a real person sends an
 
 const clip = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, n);
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
-const isContact = (v) => /^\S+@\S+\.\S{2,}$/.test(v) || (/^[\d\s()+-]+$/.test(v) && v.replace(/\D/g, '').length >= 7 && v.replace(/\D/g, '').length <= 15);
+const EMAIL = /^[^\s@]+@(?:[^\s@.]+\.)+[^\s@.]{2,}$/;
+const isContact = (v) => EMAIL.test(v) || /^\d{10}$/.test(v); // a valid email, or exactly 10 digits — matches the website form
 
 export async function onRequestPost({ request }) {
   const origin = request.headers.get('Origin');

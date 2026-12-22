@@ -209,6 +209,7 @@ select { appearance: none; padding-right: 38px; background: #181716 url("data:im
 textarea { min-height: 92px; resize: vertical; display: block; }
 :is(input, select, textarea):is(:hover, :focus) { border-color: var(--coral); }
 [aria-invalid="true"] { border-color: #FF7B6B; }
+[data-ok] { border-color: #43B581; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2343B581' stroke-width='2'%3E%3Cpath d='m3 8 3.5 3.5L13 5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 38px; }
 form .btn { justify-self: start; } form .btn:disabled { opacity: .7; cursor: progress; }
 .err { color: #FFAFA3; font-size: 14px; } .err:not(:empty) { margin-top: 6px; }
 .state:empty { display: none; } .state { padding: 14px 16px; border: 1px solid var(--coral); border-radius: 3px; background: #181716; } .state a { color: var(--coral); text-decoration: underline; }
